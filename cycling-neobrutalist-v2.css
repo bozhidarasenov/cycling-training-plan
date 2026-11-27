@@ -1,0 +1,490 @@
+/* Neo-brutalist v2: final real-page override. */
+:root {
+  --neo-ink: #111111;
+  --neo-cream: #fff7e8;
+  --neo-yellow: #ffdc58;
+  --neo-red: #ff6b58;
+  --neo-green: #55d6be;
+  --neo-blue: #76a9fa;
+  --neo-white: #ffffff;
+  --neo-border: 3px solid var(--neo-ink);
+  --neo-shadow: 7px 7px 0 var(--neo-ink);
+}
+
+body {
+  background:
+    radial-gradient(circle at 12px 12px, rgb(17 17 17 / 7%) 1px, transparent 1.5px)
+    0 0 / 24px 24px,
+    var(--neo-cream);
+  color: var(--neo-ink);
+  font-family: var(--font-sans, "Arial Narrow", "Archivo", sans-serif);
+}
+
+.topbar {
+  border-bottom: var(--neo-border);
+  background: var(--neo-ink);
+  backdrop-filter: none;
+}
+
+.topbar-inner {
+  min-height: 68px;
+}
+
+.brand,
+.nav a,
+.stat-label,
+.section-kicker,
+.phase-num,
+.session-label,
+.week-date,
+.tag,
+.tracker-hint,
+.privacy-note,
+.field label,
+.metric-item span,
+.logged-entry,
+.log-table,
+.footer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  letter-spacing: .04em;
+}
+
+.brand {
+  font-size: .78rem;
+  font-weight: 950;
+}
+
+.nav a {
+  border: 2px solid transparent;
+  border-radius: 0;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  border-color: var(--neo-yellow);
+  background: var(--neo-yellow);
+  color: var(--neo-ink);
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+}
+
+.hero,
+.stat,
+.panel,
+.zone,
+.phase,
+.week,
+.lift-card,
+.skill,
+.tracker-card,
+.log-wrap,
+.callout,
+.day,
+.week-carousel-nav,
+.trend-card,
+.power-hr-card,
+.import-box {
+  border: var(--neo-border);
+  border-radius: 0;
+  box-shadow: var(--neo-shadow);
+}
+
+.hero {
+  margin: 24px auto 28px;
+  border: var(--neo-border);
+  border-radius: 0;
+  background: var(--neo-ink);
+  box-shadow: 10px 10px 0 var(--neo-red);
+}
+
+.hero::after {
+  border: 3px solid rgb(255 255 255 / 20%);
+  box-shadow: 0 0 0 22px rgb(255 255 255 / 4%), 0 0 0 44px rgb(255 255 255 / 3%);
+}
+
+.eyebrow {
+  border: 2px solid var(--neo-yellow);
+  border-radius: 0;
+  color: var(--neo-yellow);
+  font-family: ui-monospace, monospace;
+  font-weight: 950;
+}
+
+h1,
+h2,
+.stat-value,
+.week-id,
+.zone h3,
+.panel h3,
+.trend-card h4,
+.session p,
+.session-status-badge {
+  font-family: "Arial Black", "Archivo", Impact, sans-serif;
+  letter-spacing: -.035em;
+}
+
+h1 {
+  text-transform: uppercase;
+}
+
+.hero-meta span {
+  border: 2px solid rgb(255 255 255 / 65%);
+  border-radius: 0;
+  background: transparent;
+  font-family: ui-monospace, monospace;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero-note {
+  border-left: 5px solid var(--neo-yellow);
+  color: var(--neo-yellow);
+}
+
+.stat,
+.panel,
+.zone,
+.phase,
+.week,
+.lift-card,
+.skill,
+.tracker-card,
+.trend-card,
+.power-hr-card,
+.day,
+.import-box,
+.log-wrap {
+  box-shadow: 5px 5px 0 var(--neo-ink);
+}
+
+.stat {
+  background: var(--neo-white);
+}
+
+.stat:nth-child(2),
+.stat:nth-child(4) {
+  background: var(--neo-yellow);
+}
+
+.week-grid {
+  gap: 10px;
+}
+
+.day,
+.week-grid .day {
+  border: 2px solid var(--neo-ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--neo-ink);
+}
+
+.day.rest {
+  background: #f1ede3;
+}
+
+.day.key,
+.day.long {
+  background: var(--neo-green);
+}
+
+.callout {
+  border: var(--neo-border);
+  border-radius: 0;
+  background: var(--neo-yellow);
+  box-shadow: 5px 5px 0 var(--neo-ink);
+}
+
+.callout-icon {
+  border: 2px solid var(--neo-ink);
+  border-radius: 0;
+  background: var(--neo-red);
+  color: var(--neo-ink);
+}
+
+.zone::before {
+  width: 7px;
+  background: var(--neo-ink);
+}
+
+.zone.recovery::before,
+.zone.endurance::before,
+.zone.tempo::before,
+.zone.threshold::before,
+.zone.vo2::before {
+  background: var(--neo-ink);
+}
+
+.zone.endurance,
+.zone.tempo,
+.zone.threshold,
+.zone.vo2 {
+  border: var(--neo-border);
+}
+
+.zone .watts {
+  display: block;
+  border: 2px solid var(--neo-ink);
+  background: var(--neo-yellow);
+  padding: 5px 7px;
+  color: var(--neo-ink);
+  box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+.phase {
+  background: var(--neo-white);
+}
+
+.phase-grid .phase:first-child {
+  background: var(--neo-green);
+}
+
+.phase-grid .phase:nth-child(2) {
+  background: var(--neo-yellow);
+}
+
+.phase-grid .phase:nth-child(3) {
+  background: var(--neo-red);
+}
+
+.button,
+.week-carousel-position {
+  border: 2px solid var(--neo-ink);
+  border-radius: 0;
+  background: var(--neo-white);
+  color: var(--neo-ink);
+  box-shadow: 4px 4px 0 var(--neo-ink);
+  font-family: ui-monospace, monospace;
+  font-weight: 950;
+  text-transform: uppercase;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.button:hover,
+.button:focus-visible,
+.week-carousel-position:hover,
+.week-carousel-position:focus-visible {
+  border-color: var(--neo-ink);
+  background: var(--neo-yellow);
+  color: var(--neo-ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--neo-ink);
+}
+
+.button:active,
+.week-carousel-position:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--neo-ink);
+}
+
+.button-primary {
+  border-color: var(--neo-ink);
+  background: var(--neo-ink);
+  color: var(--neo-white);
+}
+
+.button-primary:hover {
+  background: var(--neo-yellow);
+  color: var(--neo-ink);
+}
+
+.week-carousel-nav {
+  border: var(--neo-border);
+  border-radius: 0;
+  background: var(--neo-white);
+  box-shadow: 5px 5px 0 var(--neo-ink);
+}
+
+.week-carousel-position {
+  border: 2px solid var(--neo-ink);
+  background: var(--neo-green);
+}
+
+.all-week-strip .week {
+  border: var(--neo-border);
+  box-shadow: 8px 8px 0 var(--neo-ink);
+}
+
+.all-week-strip .week.is-active {
+  border-color: var(--neo-ink);
+  box-shadow: 8px 8px 0 var(--neo-ink);
+}
+
+.week-top {
+  border-bottom: var(--neo-border);
+  background: var(--neo-yellow);
+}
+
+.week.recovery .week-top,
+.week.test .week-top {
+  background: var(--neo-green);
+}
+
+.tag {
+  border: 2px solid var(--neo-ink);
+  border-radius: 0;
+  background: var(--neo-white);
+  box-shadow: 3px 3px 0 var(--neo-ink);
+  font-weight: 950;
+}
+
+.session {
+  border-bottom: 2px solid var(--neo-ink);
+  padding: 12px 0;
+}
+
+.session:nth-child(3) {
+  background: rgb(255 220 88 / 32%);
+}
+
+.session details summary {
+  border: 2px solid var(--neo-ink);
+  background: var(--neo-white);
+  padding: 3px 7px;
+  color: var(--neo-ink);
+  box-shadow: 2px 2px 0 var(--neo-ink);
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+}
+
+.week-foot {
+  border-top: var(--neo-border);
+  background: var(--neo-green);
+  color: var(--neo-ink);
+  font-weight: 900;
+}
+
+.week-foot strong {
+  color: var(--neo-ink);
+}
+
+.field input,
+.field select,
+.field textarea,
+.coach-output {
+  border: 2px solid var(--neo-ink);
+  border-radius: 0;
+  background: var(--neo-white);
+  box-shadow: 3px 3px 0 var(--neo-ink);
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.coach-output:focus {
+  border-color: var(--neo-ink);
+  outline: 3px solid var(--neo-yellow);
+  box-shadow: 5px 5px 0 var(--neo-ink);
+}
+
+.log-table th {
+  border: 2px solid var(--neo-ink);
+  background: var(--neo-ink);
+  text-transform: uppercase;
+}
+
+.log-table td {
+  border-top: 2px solid var(--neo-ink);
+}
+
+.source-tag,
+.session-status-badge {
+  border: 2px solid var(--neo-ink);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 var(--neo-ink);
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+}
+
+.session-status-badge.complete {
+  background: var(--neo-green);
+}
+
+.session-status-badge.pending,
+.session-status-badge.no-file {
+  background: #f1ede3;
+}
+
+.session-status-badge.partial {
+  background: var(--neo-yellow);
+}
+
+.session-status-badge.skipped {
+  background: var(--neo-red);
+}
+
+.import-box {
+  border: 2px dashed var(--neo-ink);
+  background: var(--neo-white);
+  box-shadow: 4px 4px 0 var(--neo-ink);
+}
+
+.imported-summary {
+  border: 2px solid var(--neo-ink);
+  border-radius: 0;
+  background: var(--neo-yellow);
+  box-shadow: 4px 4px 0 var(--neo-ink);
+}
+
+.importance,
+.recovery-note,
+.logged-entry {
+  border: 2px solid var(--neo-ink);
+  border-radius: 0;
+  background: var(--neo-yellow);
+  box-shadow: 3px 3px 0 var(--neo-ink);
+}
+
+.trend-card,
+.log-wrap,
+.tracker-card,
+.panel {
+  background: var(--neo-white);
+}
+
+@media (max-width: 620px) {
+  .shell {
+    width: calc(100% - 24px);
+  }
+
+  .topbar-inner {
+    min-height: 62px;
+  }
+
+  .hero {
+    margin-top: 14px;
+    box-shadow: 6px 6px 0 var(--neo-red);
+  }
+
+  .hero-meta span,
+  .nav a,
+  .button,
+  .week-carousel-position {
+    box-shadow: 3px 3px 0 var(--neo-ink);
+  }
+
+  .week-carousel-nav {
+    top: 66px;
+  }
+
+  .all-week-strip,
+  .all-week-strip .week {
+    box-shadow: none;
+  }
+
+  .all-week-strip .week {
+    border: var(--neo-border);
+    box-shadow: 5px 5px 0 var(--neo-ink);
+  }
+
+  .zone-grid {
+    gap: 10px;
+  }
+
+  .zone {
+    box-shadow: 4px 4px 0 var(--neo-ink);
+  }
+}

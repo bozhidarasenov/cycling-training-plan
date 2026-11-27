@@ -1,0 +1,2545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>18-Week Cycling Plan | Winter 2026–27</title>
+    <script>
+      if (!new URLSearchParams(location.search).has("neo")) {
+        location.replace(location.pathname + "?neo=v2" + location.hash);
+      }
+    </script>
+    <style id="neo-brutalist-head">
+      body { background: #fff7e8 !important; color: #111 !important; }
+      .topbar { background: #111 !important; border-bottom: 3px solid #111 !important; }
+      .hero { background: #111 !important; border: 3px solid #111 !important; border-radius: 0 !important; box-shadow: 10px 10px 0 #ff6b58 !important; }
+      .hero::after { display: none !important; }
+      .button, .week-carousel-position { border: 2px solid #111 !important; border-radius: 0 !important; background: #fff !important; color: #111 !important; box-shadow: 4px 4px 0 #111 !important; }
+      .week, .week-carousel-nav, .stat, .panel, .zone, .phase, .tracker-card, .callout { border: 3px solid #111 !important; border-radius: 0 !important; box-shadow: 5px 5px 0 #111 !important; }
+      .week-top { background: #ffdc58 !important; border-bottom: 3px solid #111 !important; }
+      .week-foot { background: #55d6be !important; border-top: 3px solid #111 !important; }
+      .field input, .field select, .field textarea { border: 2px solid #111 !important; border-radius: 0 !important; box-shadow: 3px 3px 0 #111 !important; }
+    </style>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d2c37;
+        --muted: #64727c;
+        --navy: #153457;
+        --blue: #2f75b5;
+        --teal: #148a83;
+        --paper: #f5f7f5;
+        --line: #dce4e2;
+        --card: #fff;
+        --soft-blue: #eef4fa;
+        --soft-green: #e6f3e9;
+        --soft-amber: #fff1d6;
+        --shadow: 0 12px 30px rgb(21 52 87 / 7%);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 85% 4%, rgb(20 138 131 / 8%), transparent 34rem),
+          var(--paper);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+
+      a { color: inherit; }
+
+      .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+
+      .topbar {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid rgb(255 255 255 / 12%);
+        background: rgb(21 52 87 / 96%);
+        color: #fff;
+        backdrop-filter: blur(12px);
+      }
+
+      .topbar-inner {
+        display: flex;
+        min-height: 58px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        flex: 0 0 auto;
+        font-size: .77rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 8px 0;
+        scrollbar-width: thin;
+      }
+
+      .nav a {
+        flex: 0 0 auto;
+        border-radius: 999px;
+        padding: 7px 11px;
+        color: #dce8f3;
+        font-size: .8rem;
+        text-decoration: none;
+      }
+
+      .nav a:hover, .nav a:focus-visible { background: rgb(255 255 255 / 12%); color: #fff; }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin: 32px auto 24px;
+        border-radius: 28px;
+        padding: clamp(28px, 6vw, 64px);
+        background: linear-gradient(120deg, #153457 0%, #204f69 67%, #148a83 140%);
+        box-shadow: var(--shadow);
+        color: #fff;
+      }
+
+      .hero::after {
+        position: absolute;
+        right: -80px;
+        bottom: -180px;
+        width: 430px;
+        height: 430px;
+        border: 1px solid rgb(255 255 255 / 14%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 36px rgb(255 255 255 / 4%), 0 0 0 74px rgb(255 255 255 / 3%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        border: 1px solid rgb(255 255 255 / 24%);
+        border-radius: 999px;
+        padding: 6px 11px;
+        color: #d9eee9;
+        font-size: .75rem;
+        font-weight: 750;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #72d6bd;
+        content: "";
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(2.4rem, 6.5vw, 5rem);
+        letter-spacing: -.055em;
+        line-height: .98;
+      }
+
+      .hero-copy {
+        max-width: 650px;
+        margin: 20px 0 26px;
+        color: #dce8f1;
+        font-size: clamp(1rem, 2vw, 1.18rem);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+
+      .hero-meta span {
+        border: 1px solid rgb(255 255 255 / 18%);
+        border-radius: 10px;
+        padding: 7px 10px;
+        background: rgb(255 255 255 / 8%);
+        color: #f5fafc;
+        font-size: .83rem;
+      }
+
+      .hero-note {
+        position: relative;
+        z-index: 1;
+        max-width: 780px;
+        margin-top: 30px;
+        border-left: 3px solid #72d6bd;
+        padding: 2px 0 2px 14px;
+        color: #f4fbfa;
+        font-size: .95rem;
+        font-weight: 650;
+      }
+
+      .section { margin: 42px auto; scroll-margin-top: 82px; }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 17px;
+      }
+
+      .section-kicker {
+        margin: 0 0 5px;
+        color: var(--teal);
+        font-size: .73rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: clamp(1.55rem, 3vw, 2.2rem);
+        letter-spacing: -.035em;
+        line-height: 1.1;
+      }
+
+      h3 { margin: 0; color: var(--navy); }
+
+      .section-intro { max-width: 710px; margin: 8px 0 0; color: var(--muted); }
+
+      .button {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 9px 14px;
+        background: #fff;
+        color: var(--navy);
+        font: inherit;
+        font-size: .82rem;
+        font-weight: 750;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .button:hover { border-color: var(--teal); color: var(--teal); }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .stat, .panel, .zone, .phase, .week, .lift-card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .stat { min-height: 112px; padding: 16px; }
+      .stat-label { color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .stat-value { display: block; margin-top: 7px; color: var(--navy); font-size: 1.45rem; font-weight: 850; letter-spacing: -.04em; }
+      .stat-detail { color: var(--muted); font-size: .82rem; }
+
+      .week-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .day {
+        min-height: 90px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 11px 9px;
+        background: #fff;
+      }
+
+      .day strong { display: block; color: var(--teal); font-size: .72rem; letter-spacing: .09em; }
+      .day span { display: block; margin-top: 7px; color: var(--ink); font-size: .79rem; font-weight: 650; line-height: 1.3; }
+      .day.rest { background: #f0f2ef; }
+      .day.key { border-color: #e6ce9f; background: var(--soft-amber); }
+      .day.long { border-color: #c3ded8; background: var(--soft-green); }
+
+      .callout {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 13px;
+        align-items: start;
+        margin-top: 18px;
+        border: 1px solid #e8d4aa;
+        border-radius: 15px;
+        padding: 16px;
+        background: var(--soft-amber);
+      }
+
+      .callout-icon {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 12px;
+        background: #f1dfba;
+        color: #735a28;
+        font-weight: 900;
+      }
+
+      .callout p { margin: 0; color: #594b30; }
+      .callout strong { color: #3c3323; }
+
+      .zone-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .zone { position: relative; overflow: hidden; padding: 16px; }
+      .zone::before { position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--blue); content: ""; }
+      .zone.recovery::before { background: #8a9b8e; }
+      .zone.endurance::before { background: var(--teal); }
+      .zone.tempo::before { background: #d89c42; }
+      .zone.threshold::before { background: #d66b4f; }
+      .zone.vo2::before { background: #9c5b83; }
+      .zone h3 { font-size: 1rem; }
+      .zone .watts { display: block; margin: 6px 0; color: var(--blue); font-size: 1.18rem; font-weight: 850; }
+      .zone p { margin: 0; color: var(--muted); font-size: .82rem; }
+
+      .phase-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+      .phase { padding: 14px; }
+      .phase-num { color: var(--teal); font-size: .69rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+      .phase h3 { margin: 6px 0; font-size: .98rem; }
+      .phase p { margin: 0; color: var(--muted); font-size: .78rem; }
+
+      .block { margin: 48px auto; scroll-margin-top: 78px; }
+      .block-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 14px;
+      }
+
+      .block-head .section-kicker { margin-bottom: 7px; }
+      .block-note { max-width: 410px; margin: 0; color: var(--muted); font-size: .88rem; }
+      .week-carousel-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: -8px 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+      .week-carousel-nav .button { min-height: 38px; }
+      .week-carousel-nav .button:disabled { opacity: .45; cursor: default; }
+      .week-carousel-position {
+        min-width: 160px;
+        border: 0;
+        background: transparent;
+        color: var(--navy);
+        font-size: .82rem;
+        font-weight: 800;
+        text-align: center;
+        cursor: pointer;
+      }
+      .all-week-strip {
+        display: flex;
+        margin: 0 0 42px;
+        padding: 2px 0 14px;
+        overflow: hidden;
+      }
+      .all-week-strip .week {
+        display: none;
+        flex: 0 0 100%;
+        max-width: none;
+      }
+      .all-week-strip .week.is-active { display: block; }
+      .block.week-source { display: none; }
+      body.full-page .block.week-source { display: block; }
+      body.full-page .weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body.full-page .week-carousel-nav,
+      body.full-page .all-week-strip { display: none; }
+      .weeks { display: none; }
+      .week { overflow: hidden; }
+      .week-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 15px;
+        background: var(--soft-blue);
+      }
+
+      .week.recovery .week-top { background: var(--soft-green); }
+      .week.test .week-top { background: var(--soft-amber); }
+      .week-id { color: var(--navy); font-size: .92rem; font-weight: 850; }
+      .week-date { color: var(--muted); font-size: .76rem; }
+      .tag {
+        flex: 0 0 auto;
+        border-radius: 999px;
+        padding: 4px 8px;
+        background: rgb(21 52 87 / 8%);
+        color: var(--navy);
+        font-size: .67rem;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+
+      .week-body { display: grid; gap: 0; padding: 2px 15px 11px; }
+      .session { display: grid; grid-template-columns: 66px 1fr; gap: 10px; border-bottom: 1px solid #edf0ef; padding: 9px 0; }
+      .session:last-child { border-bottom: 0; }
+      .session-label { color: var(--teal); font-size: .68rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+      .session p { margin: 0; color: var(--ink); font-size: .82rem; }
+      .session details { margin-top: 5px; color: var(--muted); font-size: .75rem; }
+      .session details summary { width: fit-content; color: var(--blue); cursor: pointer; font-weight: 750; }
+      .session small { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
+      .week-foot { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding: 9px 15px; color: var(--muted); font-size: .74rem; }
+      .week-foot strong { color: var(--navy); }
+
+      .two-col { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
+      .panel { padding: 19px; }
+      .panel h3 { margin-bottom: 12px; font-size: 1.05rem; }
+      .lift-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .lift-card { padding: 14px; box-shadow: none; }
+      .lift-card h4 { margin: 0 0 8px; color: var(--navy); font-size: .86rem; }
+      .lift-card p { margin: 0; color: var(--muted); font-size: .77rem; }
+      .bullets { margin: 0; padding-left: 18px; color: var(--muted); font-size: .86rem; }
+      .bullets li + li { margin-top: 8px; }
+      .footnote { margin: 12px 0 0; color: var(--muted); font-size: .77rem; }
+
+      .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .skill { border-top: 3px solid var(--teal); border-radius: 4px 4px 14px 14px; padding: 14px; background: #fff; box-shadow: var(--shadow); }
+      .skill h3 { margin-bottom: 7px; font-size: .92rem; }
+      .skill p { margin: 0; color: var(--muted); font-size: .82rem; }
+
+      .footer { margin: 42px auto 26px; border-top: 1px solid var(--line); padding: 18px 0; color: var(--muted); font-size: .78rem; }
+      .footer strong { color: var(--navy); }
+
+      .tracker { scroll-margin-top: 82px; }
+      .tracker-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+      .tracker-card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: #fff; box-shadow: var(--shadow); }
+      .tracker-card h3 { margin-bottom: 5px; font-size: 1rem; }
+      .tracker-hint { margin: 0 0 15px; color: var(--muted); font-size: .82rem; }
+      .import-box { margin-bottom: 16px; border: 1px dashed #9bb9b4; border-radius: 14px; padding: 14px; background: #f2f8f6; }
+      .import-box label { display: block; margin-bottom: 8px; color: var(--navy); font-size: .84rem; font-weight: 800; }
+      .import-box input { width: 100%; color: var(--muted); font: inherit; font-size: .8rem; }
+      .manual-metrics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+      .manual-metrics[hidden], .imported-summary[hidden] { display: none; }
+      .imported-summary {
+        grid-column: 1 / -1;
+        border: 1px solid #c4ddd6;
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: #eff7f4;
+        color: #425f58;
+        font-size: .82rem;
+      }
+      .imported-summary strong { color: var(--navy); }
+      .privacy-note { margin: 8px 0 0; color: var(--muted); font-size: .74rem; }
+      .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+      .field { display: grid; gap: 5px; }
+      .field label { color: #435460; font-size: .76rem; font-weight: 750; }
+      .field input, .field select, .field textarea {
+        width: 100%;
+        min-height: 41px;
+        border: 1px solid #d4dfdc;
+        border-radius: 10px;
+        padding: 9px 10px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-size: .86rem;
+      }
+      .field textarea { min-height: 72px; resize: vertical; }
+      .field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid rgb(20 138 131 / 15%); border-color: var(--teal); }
+      .field-wide { grid-column: 1 / -1; }
+      .form-actions, .log-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+      .button-primary { border-color: var(--navy); background: var(--navy); color: #fff; }
+      .button-primary:hover { background: #204f69; color: #fff; }
+      .button-danger { color: #9c3d31; }
+      .status { min-height: 1.3em; margin: 10px 0 0; color: var(--muted); font-size: .8rem; }
+      .status[data-kind="error"] { color: #a33a2e; }
+      .status[data-kind="success"] { color: #16725f; }
+      .metric-list { display: grid; gap: 9px; margin: 13px 0 0; }
+      .metric-item { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid #edf0ef; padding-bottom: 8px; font-size: .82rem; }
+      .metric-item span { color: var(--muted); }
+      .metric-item strong { color: var(--navy); }
+      .importance { margin: 14px 0 0; border-radius: 12px; padding: 12px; background: var(--soft-blue); color: #445967; font-size: .78rem; }
+      .log-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+      .log-summary .stat { min-height: 86px; padding: 12px; box-shadow: none; }
+      .log-summary .stat-value { margin-top: 3px; font-size: 1.2rem; }
+      .log-summary .stat-label { font-size: .65rem; }
+      .log-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+      .log-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .78rem; }
+      .log-table th { padding: 10px; background: var(--navy); color: #fff; text-align: left; white-space: nowrap; }
+      .log-table td { border-top: 1px solid #e8eeec; padding: 9px 10px; vertical-align: top; }
+      .log-table tr:nth-child(even) td { background: #f7f9fa; }
+      .log-table td:last-child { white-space: nowrap; }
+      .delete-entry { border: 0; background: transparent; color: #a33a2e; font: inherit; font-weight: 750; cursor: pointer; }
+      .edit-entry { border: 0; background: transparent; color: var(--blue); font: inherit; font-weight: 750; cursor: pointer; }
+      .empty-log { padding: 25px; color: var(--muted); text-align: center; }
+      .source-tag { display: inline-block; margin-left: 5px; border-radius: 999px; padding: 2px 6px; background: var(--soft-blue); color: var(--blue); font-size: .64rem; }
+      .power-hr-card { margin-top: 14px; }
+      .power-hr-chart { max-width: 780px; }
+      .power-hr-chart .trend-svg { min-height: 190px; }
+      .recovery-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 14px; margin-top: 16px; }
+      .recovery-layout > * { min-width: 0; }
+      .recovery-note { margin: 11px 0 0; border-radius: 12px; padding: 12px; background: var(--soft-green); color: #435b56; font-size: .78rem; }
+      .trend-filter { max-width: 220px; margin: 12px 0; }
+      .trend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .trend-card { min-width: 0; border: 1px solid var(--line); border-radius: 13px; padding: 12px; background: #fbfcfc; }
+      .trend-card h4 { margin: 0 0 4px; color: var(--navy); font-size: .82rem; }
+      .trend-card p { margin: 0; color: var(--muted); font-size: .7rem; }
+      .trend-svg { display: block; width: 100%; margin-top: 7px; overflow: visible; }
+      .trend-svg text { fill: #6b7b83; font: 10px system-ui, sans-serif; }
+      .chart-empty { display: grid; min-height: 135px; place-items: center; padding: 15px; color: var(--muted); text-align: center; font-size: .78rem; }
+      .logged-results { grid-column: 2; display: grid; gap: 6px; margin: 7px 0 2px; }
+      .logged-entry { border-left: 3px solid var(--teal); border-radius: 0 9px 9px 0; padding: 7px 9px; background: #f0f7f5; color: #3e5554; font-size: .74rem; }
+      .logged-entry strong { color: var(--navy); }
+      .logged-entry p { margin: 2px 0 0; font-size: .72rem; }
+      .session-status { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+      .session-status-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 8px; font-size: .65rem; font-weight: 800; line-height: 1.2; }
+      .session-status-badge > span { margin-right: 4px; }
+      .session-status-badge.complete { background: #e2f2eb; color: #17684f; }
+      .session-status-badge.pending { background: #eef1f2; color: #5e6d75; }
+      .session-status-badge.partial { background: #fff3dc; color: #8a5a08; }
+      .session-status-badge.skipped { background: #f8e9e7; color: #963c32; }
+      .session-status-badge.file { background: #e6f0fa; color: #285d86; }
+      .session-status-badge.no-file { border: 1px dashed #bcc8cc; color: #64737a; }
+      .tracked-session { background: #f9fbfb; }
+      .coach-output { width: 100%; min-height: 190px; margin-top: 10px; border: 1px solid #d4dfdc; border-radius: 10px; padding: 10px; color: var(--ink); font: inherit; font-size: .78rem; line-height: 1.5; resize: vertical; }
+      .table-section { margin-top: 24px; }
+
+      @media (max-width: 850px) {
+        .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .phase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .zone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .two-col { grid-template-columns: 1fr; }
+        .tracker-layout { grid-template-columns: 1fr; }
+        .recovery-layout { grid-template-columns: minmax(0, 1fr); }
+        .trend-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+
+      @media (max-width: 620px) {
+        .shell { width: min(100% - 24px, 540px); }
+        .topbar-inner { display: block; padding: 9px 0 4px; }
+        .brand { display: block; padding: 3px 4px; }
+        .nav { margin: 0 -3px; }
+        .hero { margin-top: 16px; border-radius: 20px; }
+        .section-head, .block-head { align-items: start; flex-direction: column; }
+        .stats, .skills, .lift-grid { grid-template-columns: 1fr; }
+        .week-carousel-nav { border-radius: 16px; }
+        .week-carousel-position { min-width: 100px; }
+        .zone-grid { grid-template-columns: 1fr 1fr; }
+        .phase-grid { grid-template-columns: 1fr 1fr; }
+        .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .day { min-height: 75px; }
+        .session { grid-template-columns: 56px 1fr; }
+        .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .log-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+
+      @media print {
+        :root { --paper: #fff; --shadow: none; }
+        body { background: #fff; font-size: 10pt; }
+        .topbar, .print-button, .week-carousel-nav { display: none !important; }
+        .shell { width: 100%; }
+        .hero { margin-top: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        .section, .block { margin: 24px 0; }
+        .week, .panel, .stat, .zone, .phase, .skill { break-inside: avoid; box-shadow: none; }
+        .block.week-source { display: block; }
+        .weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .all-week-strip { display: none; }
+        .week-top, .day, .callout, .zone, .phase, .skill { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        .block { break-before: page; }
+        a { text-decoration: none; }
+      }
+    </style>
+    <link rel="stylesheet" href="/cycling-neobrutalist-v2.css">
+  </head>
+  <body class="full-page">
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <span class="brand">Riding stronger · Winter plan</span>
+        <nav class="nav" aria-label="Plan sections">
+          <a href="/cycling-training-plan.html">← Current week</a>
+          <a href="#overview">Overview</a>
+          <a href="#zones">Zones</a>
+          <a href="#plan-weeks">Current week</a>
+          <a href="#workout-log">Workout log</a>
+          <a href="#strength">Strength & fuel</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" id="overview">
+        <span class="eyebrow">18 weeks · Nov 30, 2026 – Apr 4, 2027</span>
+        <h1>Ride steady.<br>Climb with more left.</h1>
+        <p class="hero-copy">A general winter plan for improving aerobic fitness: build more steady power at the same heart rate, or ride at the same power with a lower heart rate. The FTP reference defaults to 205 W; enter the result from your recent ramp test before using the watt ranges.</p>
+        <div class="hero-meta">
+          <span>FTP · enter recent test result</span>
+          <span>Current cycling · 5–6 h/week</span>
+          <span>Strength · 3 days/week</span>
+          <span>Trainer + Polar H10</span>
+        </div>
+        <p class="hero-note">Use steady rides to judge aerobic progress. Compare heart rate only at similar power, cadence, temperature, cooling, hydration, and fatigue—not across unlike rides.</p>
+      </section>
+
+      <section class="section" aria-labelledby="profile-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Your starting point</p>
+            <h2 id="profile-title">Built around your real week</h2>
+          </div>
+          <button class="button print-button" type="button" onclick="window.print()">Print / save as PDF</button>
+        </div>
+        <div class="stats">
+          <article class="stat"><span class="stat-label">Riding</span><strong class="stat-value">5–6 h</strong><span class="stat-detail">recent weekly volume</span></article>
+          <article class="stat"><span class="stat-label">Long ride</span><strong class="stat-value">2h15–2h30</strong><span class="stat-detail">recent Z2 rides</span></article>
+          <article class="stat"><span class="stat-label">Strength</span><strong class="stat-value">3 sessions</strong><span class="stat-detail">Upper A / Upper B / Lower</span></article>
+          <article class="stat"><span class="stat-label">Starting weight</span><strong class="stat-value">78.1 kg</strong><span class="stat-detail">weight loss is optional</span></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="rhythm-title">
+        <div class="section-head">
+          <div><p class="section-kicker">Repeatable rhythm</p><h2 id="rhythm-title">A week at a glance</h2></div>
+        </div>
+        <div class="week-grid">
+          <div class="day rest"><strong>MON</strong><span>Full rest</span></div>
+          <div class="day"><strong>TUE</strong><span>Lower gym AM · easy 40–45 min after work</span></div>
+          <div class="day"><strong>WED</strong><span>Upper A AM · easy spin after work</span></div>
+          <div class="day key"><strong>THU</strong><span>Key ride before work; easy in recovery weeks</span></div>
+          <div class="day"><strong>FRI</strong><span>Upper B AM · no bike</span></div>
+          <div class="day long"><strong>SAT</strong><span>Long, steady Z2</span></div>
+          <div class="day"><strong>SUN</strong><span>Easy recovery ride · shorter on deload weeks</span></div>
+        </div>
+        <div class="callout">
+          <span class="callout-icon" aria-hidden="true">!</span>
+          <p><strong>Build consistency before adding intensity.</strong> Keep Thursday as the only planned quality ride; Saturday stays steady Z2. If the key session is not controlled, fatigue is unusually high, or recovery is poor, repeat or reduce the week rather than progressing. Three gym sessions also add load. Shorten or skip an easy ride when needed; never make it up.</p>
+        </div>
+      </section>
+
+      <section class="section" id="zones" aria-labelledby="zones-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" id="ftp-zone-reference">Working reference · FTP 205 W</p>
+            <h2 id="zones-title">Power zones & heart rate</h2>
+            <p class="section-intro">Watt ranges update from the FTP reference in the workout log. Use power for intervals and conversation/RPE for easy rides.</p>
+          </div>
+        </div>
+        <div class="zone-grid">
+          <article class="zone recovery"><h3>Recovery</h3><span class="watts" data-zone-watts="recovery">&lt;113 W</span><p>Below 55% FTP · very easy, warm-up, or recovery.</p></article>
+          <article class="zone endurance"><h3>Endurance / Z2</h3><span class="watts" data-zone-watts="endurance">113–153 W</span><p>55–75% FTP · conversational. Keep easy rides easy.</p></article>
+          <article class="zone tempo"><h3>Tempo</h3><span class="watts" data-zone-watts="tempo">154–184 W</span><p>&gt;75–90% FTP · purposeful and controlled.</p></article>
+          <article class="zone tempo"><h3>Sweet spot</h3><span class="watts" data-zone-watts="sweet-spot">181–192 W</span><p>88–94% FTP · strong, repeatable effort.</p></article>
+          <article class="zone threshold"><h3>Threshold</h3><span class="watts" data-zone-watts="threshold">185–215 W</span><p>&gt;90–105% FTP · hard, steady intervals. Start at the low end.</p></article>
+          <article class="zone vo2"><h3>VO₂ intervals</h3><span class="watts" data-zone-watts="vo2">216–246 W</span><p>&gt;105–120% FTP · HR lags; follow power and perceived effort.</p></article>
+        </div>
+        <div class="panel" style="margin-top:12px">
+          <h3>HR is a trend, not a hard cap</h3>
+          <p class="section-intro">A ramp test estimates FTP; it does not set LTHR or personal HR zones. Don’t use the unverified 186 bpm max-HR estimate. Record H10 HR with power and compare similar steady rides in similar conditions; use the talk test for easy days. Heat, hydration, fatigue, and indoor cooling all affect HR. The watt ranges update from the FTP reference entered in the workout log.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="phases-title">
+        <div class="section-head"><div><p class="section-kicker">The progression</p><h2 id="phases-title">Three blocks, one steady build</h2></div></div>
+        <div class="phase-grid">
+          <article class="phase"><span class="phase-num">Block 01 · Weeks 1–6</span><h3>Consistency</h3><p>Set a repeatable aerobic benchmark, keep most riding easy, and progress the long ride gradually.</p></article>
+          <article class="phase"><span class="phase-num">Block 02 · Weeks 7–12</span><h3>Durability</h3><p>Keep one controlled quality ride per week; add brief VO₂ work only if recovery and execution remain good. Weeks 8 and 12 are lighter.</p></article>
+          <article class="phase"><span class="phase-num">Block 03 · Weeks 13–18</span><h3>Aerobic progression</h3><p>Progress steady threshold and endurance work, deload in Week 16, then repeat the aerobic benchmark.</p></article>
+        </div>
+      </section>
+
+      <nav class="week-carousel-nav" aria-label="Training week navigation">
+        <button class="button" id="previous-week" type="button" aria-label="Previous training week">← Previous</button>
+        <button class="week-carousel-position" id="current-week" type="button">Week 1 of 18</button>
+        <button class="button" id="next-week" type="button" aria-label="Next training week">Next →</button>
+      </nav>
+      <div class="all-week-strip" id="plan-weeks" aria-label="Training week"></div>
+
+      <section class="block" id="block-1" aria-labelledby="block-1-title">
+        <div class="block-head">
+          <div><p class="section-kicker">Block 01 · Weeks 1–6</p><h2 id="block-1-title">Foundation</h2></div>
+          <p class="block-note">Keep close to your established 5–6 hours rather than adding volume immediately. Week 1 establishes an aerobic benchmark.</p>
+        </div>
+        <div class="weeks">
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 1 · Aerobic baseline</span><div class="week-date">Nov 30 – Dec 6</div></div><span class="tag">Benchmark</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1 · 40 min after lower gym.<small>Gym first thing in the morning; keep the evening spin comfortable.</small></p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1 · 40 min after Upper A.<small>Keep this spin light before Thursday’s benchmark.</small></p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Aerobic benchmark · 60 min total: warm up, ride 40 min steadily at a conversational endurance power, then cool down.<small>Use the same power, trainer setup, fan, and cadence for future comparisons. Record the 40-minute block’s average power, HR, and RPE in your notes; do not turn it into a test.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:00, steady and conversational.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>5 h</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 2 · Sweet spot</span><div class="week-date">Dec 7 – Dec 13</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 40 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 40 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Sweet spot · 3 × 8 min @ 88–92% FTP, 60 min total.<small>3 min easy between reps; include warm-up and cool-down.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:15, steady.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>5.25 h</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 3 · Sweet spot</span><div class="week-date">Dec 14 – Dec 20</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 45 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 45 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Sweet spot · 3 × 10 min @ 88–92% FTP, 65 min total.<small>3 min easy between reps; include warm-up and cool-down.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:30, steady.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 45 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>5 h 50 min</strong></div></article>
+          <article class="week recovery"><div class="week-top"><div><span class="week-id">Week 4 · Recovery</span><div class="week-date">Dec 21 – Dec 27</div></div><span class="tag">Deload</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1 · 40 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Easy Z1 · 40 min before work.</p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:00, relaxed.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>4 h · 4 easy rides</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 5 · Build</span><div class="week-date">Dec 28 – Jan 3</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 40 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 40 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Sweet spot · 3 × 8 min @ 90–94% FTP, 60 min total.<small>3 min easy between reps; include warm-up and cool-down.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:15, steady.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>5 h 15 min</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 6 · Build</span><div class="week-date">Jan 4 – Jan 10</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 45 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 45 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Sweet spot · 3 × 10 min @ 90–94% FTP, 65 min total.<small>3 min easy between reps; stop while reps remain controlled.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:30, steady.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 45 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>5 h 50 min</strong></div></article>
+        </div>
+      </section>
+
+      <section class="block" id="block-2" aria-labelledby="block-2-title">
+        <div class="block-head">
+          <div><p class="section-kicker">Block 02 · Weeks 7–12</p><h2 id="block-2-title">Durability</h2></div>
+          <p class="block-note">Keep efforts repeatable. If reps are uneven, hold the previous week rather than forcing progression.</p>
+        </div>
+        <div class="weeks">
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 7 · Build</span><div class="week-date">Jan 11 – Jan 17</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 45 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 45 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Threshold · 3 × 10 min @ about 95% FTP, 70 min total.<small>4 min easy between reps; keep power even.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:45, steady and conversational.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 45 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>6 h 10 min</strong></div></article>
+          <article class="week recovery"><div class="week-top"><div><span class="week-id">Week 8 · Recovery</span><div class="week-date">Jan 18 – Jan 24</div></div><span class="tag">Deload</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1 · 40 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Easy Z1 · 40 min before work.</p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:00, relaxed.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>4 h · 4 easy rides</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 9 · Aerobic benchmark</span><div class="week-date">Jan 25 – Jan 31</div></div><span class="tag">Benchmark</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 40 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 40 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Repeat Week 1’s 60-minute aerobic benchmark.<small>Hold the same steady power and setup; compare HR and RPE for the 40-minute block. Postpone if not recovered.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:15, steady.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>5 h 15 min</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 10 · Threshold</span><div class="week-date">Feb 1 – Feb 7</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 45 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 45 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Threshold · 3 × 8 min @ 95–100% FTP, 65 min total.<small>4 min easy between reps; include warm-up and cool-down.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:30, steady and conversational.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 45 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>5 h 50 min</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 11 · VO₂ repeatability</span><div class="week-date">Feb 8 – Feb 14</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 45 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 45 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Optional VO₂ · 5 × 3 min @ 106–110% FTP, 70 min total.<small>Do this only if the previous threshold session was controlled and recovery is good; otherwise repeat controlled sweet spot. Take 3 min easy between reps and stop if power or form fades.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:45, steady and conversational.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 45 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>6 h 10 min</strong></div></article>
+          <article class="week recovery"><div class="week-top"><div><span class="week-id">Week 12 · Recovery</span><div class="week-date">Feb 15 – Feb 21</div></div><span class="tag">Deload</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1 · 40 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Easy Z1 · 40 min before work.</p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:00, relaxed.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>4 h · 4 easy rides</strong></div></article>
+        </div>
+      </section>
+
+      <section class="block" id="block-3" aria-labelledby="block-3-title">
+        <div class="block-head">
+          <div><p class="section-kicker">Block 03 · Weeks 13–18</p><h2 id="block-3-title">Aerobic progression</h2></div>
+          <p class="block-note">One key ride each week, with steady endurance on Saturday. Progress only when the prior week felt controlled and recovery is good.</p>
+        </div>
+        <div class="weeks">
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 13 · Controlled threshold</span><div class="week-date">Feb 22 – Feb 28</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 45 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 45 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Steady intervals · 3 × 8 min @ 90–95% FTP, 65 min total.<small>4 min easy between reps; keep all reps even and controlled.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:45, steady and conversational.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 45 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>6 h 5 min</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 14 · Threshold progression</span><div class="week-date">Mar 1 – Mar 7</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 45 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 45 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Steady intervals · 3 × 10 min @ 90–95% FTP, 60 min total.<small>3 min easy between reps; keep the effort controlled.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:45, steady and conversational.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 45 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>6 h</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 15 · Endurance durability</span><div class="week-date">Mar 8 – Mar 14</div></div><span class="tag">Build</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 45 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 45 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Steady intervals · 3 × 12 min @ 90–95% FTP, 70 min total.<small>4 min easy between reps; back off if effort is not repeatable.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 3:00, steady and conversational. Fuel the ride.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 45 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>6 h 25 min</strong></div></article>
+          <article class="week recovery"><div class="week-top"><div><span class="week-id">Week 16 · Recovery</span><div class="week-date">Mar 15 – Mar 21</div></div><span class="tag">Deload</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1 · 40 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Easy Z1 · 40 min before work.</p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:00, relaxed.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>4 h · 4 easy rides</strong></div></article>
+          <article class="week"><div class="week-top"><div><span class="week-id">Week 17 · Aerobic benchmark</span><div class="week-date">Mar 22 – Mar 28</div></div><span class="tag">Benchmark</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1/Z2 · 40 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1/Z2 · 40 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Repeat the same 60-minute aerobic benchmark.<small>Compare the 40-minute block’s HR and RPE at the same power and setup; skip or postpone if not recovered.</small></p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Z2 · 2:00, steady.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>5 h · 4 h 45 min if benchmark is skipped</strong></div></article>
+          <article class="week recovery"><div class="week-top"><div><span class="week-id">Week 18 · Consolidation</span><div class="week-date">Mar 29 – Apr 4</div></div><span class="tag">Easy week</span></div><div class="week-body">
+            <div class="session"><span class="session-label">Tuesday</span><p>Easy Z1 · 30 min after lower gym.</p></div>
+            <div class="session"><span class="session-label">Wednesday</span><p>Easy Z1 · 30 min after Upper A.</p></div>
+            <div class="session"><span class="session-label">Thursday</span><p>Easy 45 min, relaxed; no hard power efforts.</p></div>
+            <div class="session"><span class="session-label">Saturday</span><p>Easy Z2 · about 2 h, indoors or outdoors; keep it conversational.</p></div>
+            <div class="session"><span class="session-label">Sunday</span><p>Easy recovery spin · 40 min, or rest if Saturday was demanding.</p></div>
+          </div><div class="week-foot"><span>Ride time</span><strong>4 h 25 min</strong></div></article>
+        </div>
+      </section>
+
+      <section class="section tracker" id="workout-log" aria-labelledby="workout-log-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Your training record</p>
+            <h2 id="workout-log-title">Log or import a workout</h2>
+            <p class="section-intro">Keep the useful numbers together, then compare similar rides over time. Imported files are read locally in this browser; nothing is uploaded.</p>
+          </div>
+        </div>
+
+        <div class="tracker-layout">
+          <div class="tracker-card">
+            <h3>Add a ride or strength session</h3>
+            <p class="tracker-hint">Import one activity, choose its plan week/day, add how it felt, and save it. The file date suggests a plan slot when it falls within these 18 weeks; you can change the selection. Saved rides appear under that day with separate completion and file-import badges.</p>
+
+            <div class="import-box">
+              <label for="workout-file">Import workout file (.FIT, .TCX, or .GPX)</label>
+              <input id="workout-file" type="file" accept=".fit,.FIT,.tcx,.TCX,.gpx,.GPX,application/xml,application/gpx+xml">
+              <p class="privacy-note">FIT and supported workout files autofill date, duration, distance, HR, power, cadence, and elevation. All fields stay visible so you can review or correct them.</p>
+              <p id="import-status" class="status" role="status" aria-live="polite"></p>
+            </div>
+            <div id="imported-workout-summary" class="imported-summary" hidden></div>
+
+            <form id="workout-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="log-date">Date</label>
+                  <input id="log-date" name="date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="log-type">Session type</label>
+                  <select id="log-type" name="type" required>
+                    <option>Endurance / Z2</option>
+                    <option>Aerobic benchmark</option>
+                    <option>Intervals</option>
+                    <option>Group ride</option>
+                    <option>Recovery</option>
+                    <option>FTP test</option>
+                    <option>Strength / gym</option>
+                    <option>Other cycling</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="log-week">Plan week (optional)</label>
+                  <select id="log-week" name="week">
+                    <option value="">Not linked</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="log-day">Plan day (optional)</label>
+                  <select id="log-day" name="day">
+                    <option value="">Not linked</option>
+                    <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                    <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+                  </select>
+                </div>
+                <div class="field field-wide">
+                  <label for="log-planned">Planned session (optional)</label>
+                  <input id="log-planned" name="planned" type="text" placeholder="e.g. Week 2 Tuesday · 3 × 8 min tempo">
+                </div>
+                <div class="field">
+                  <label for="log-outcome">How it went</label>
+                  <select id="log-outcome" name="outcome">
+                    <option>Completed</option>
+                    <option>Modified</option>
+                    <option>Partial</option>
+                    <option>Skipped</option>
+                  </select>
+                </div>
+                <div id="manual-metrics" class="manual-metrics">
+                  <div class="field">
+                    <label for="log-duration">Actual duration · minutes *</label>
+                    <input id="log-duration" name="duration" type="number" min="0" step="1" required>
+                  </div>
+                  <div class="field">
+                    <label for="log-distance">Distance · km</label>
+                    <input id="log-distance" name="distance" type="number" min="0" step="0.1" inputmode="decimal">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="log-rpe">Effort · RPE 1–10</label>
+                  <select id="log-rpe" name="rpe">
+                    <option value="">Not recorded</option>
+                    <option value="1">1 · Very easy</option>
+                    <option value="2">2</option><option value="3">3</option>
+                    <option value="4">4</option><option value="5">5</option>
+                    <option value="6">6</option><option value="7">7</option>
+                    <option value="8">8</option><option value="9">9</option>
+                    <option value="10">10 · Maximal</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="log-avg-hr">Average HR · bpm</label>
+                  <input id="log-avg-hr" name="avgHr" type="number" min="30" max="240" step="1" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="log-max-hr">Maximum HR · bpm</label>
+                  <input id="log-max-hr" name="maxHr" type="number" min="30" max="240" step="1" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="log-avg-power">Average power · W</label>
+                  <input id="log-avg-power" name="avgPower" type="number" min="0" step="1" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="log-max-power">Maximum power · W</label>
+                  <input id="log-max-power" name="maxPower" type="number" min="0" step="1" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="log-cadence">Average cadence · rpm</label>
+                  <input id="log-cadence" name="cadence" type="number" min="0" max="250" step="1" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="log-elevation">Elevation gain · m</label>
+                  <input id="log-elevation" name="elevation" type="number" min="0" step="1" inputmode="numeric">
+                </div>
+                <div class="field field-wide">
+                  <label for="log-notes">How did it feel? Anything notable?</label>
+                  <textarea id="log-notes" name="notes" placeholder="Sleep, legs, pacing, hills, group position, or recovery."></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Save workout</button>
+                <button class="button" type="reset">Clear form</button>
+              </div>
+            </form>
+            <p id="save-status" class="status" role="status" aria-live="polite"></p>
+          </div>
+
+          <aside class="tracker-card" aria-label="Workout log summary">
+            <h3>What’s worth tracking?</h3>
+            <p class="tracker-hint">For your goal, the most useful comparison is usually the same steady power at a lower HR or effort—not a single peak number.</p>
+            <div class="metric-list">
+              <div class="metric-item"><span>Always useful</span><strong>Date + duration</strong></div>
+              <div class="metric-item"><span>Steady rides</span><strong>Avg HR + avg power</strong></div>
+              <div class="metric-item"><span>Personal context</span><strong>RPE + short note</strong></div>
+              <div class="metric-item"><span>Optional context</span><strong>Max HR / max power</strong></div>
+            </div>
+            <p class="importance">Max HR can be interesting, but it’s not a fitness score and doesn’t need to be chased. H10 HR plus power, ride duration, and how hard it felt are more actionable.</p>
+            <div class="field" style="margin-top:13px">
+              <label for="coach-ftp">FTP from recent test · W</label>
+              <input id="coach-ftp" type="number" min="50" max="600" step="1" value="205">
+            </div>
+            <div class="log-summary" aria-live="polite">
+              <div class="stat"><span class="stat-label">Sessions</span><strong class="stat-value" id="summary-count">0</strong></div>
+              <div class="stat"><span class="stat-label">Ride hours · 7 days</span><strong class="stat-value" id="summary-hours">0 h</strong></div>
+              <div class="stat"><span class="stat-label">Avg waking HR · 7 days</span><strong class="stat-value" id="summary-hr">—</strong></div>
+            </div>
+            <div class="log-actions">
+              <button class="button" id="export-json" type="button">Export all data JSON</button>
+              <button class="button" id="export-csv" type="button">Export CSV</button>
+              <button class="button button-danger" id="clear-log" type="button">Clear all local data</button>
+            </div>
+            <p class="privacy-note">Saved only in this browser on this device. Export the JSON to keep a portable copy.</p>
+            <div style="margin-top:16px">
+              <button class="button button-primary" id="make-coach-summary" type="button">Create coaching check-in</button>
+              <textarea class="coach-output" id="coach-summary" readonly aria-label="Coaching check-in text" placeholder="Your recent workouts and recovery notes will appear here. Review it, then copy and paste it into our chat."></textarea>
+              <p id="coach-status" class="status" role="status" aria-live="polite">Includes the last 14 days. You choose what to copy and share.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="tracker-card power-hr-card">
+          <h3>Aerobic benchmark · power / HR trend</h3>
+          <p class="tracker-hint">This chart includes only workouts logged as “Aerobic benchmark” and uses whole-session average power ÷ average HR. Repeat the same 60-minute protocol and compare the steady block’s power, HR, and RPE in your notes; the chart is supporting context, not a fitness score. Heat, fatigue, hydration, caffeine, and setup affect the result. This is not normalized-power Efficiency Factor.</p>
+          <div class="power-hr-chart" id="power-hr-chart" aria-live="polite"></div>
+          <p class="privacy-note"><a href="https://joefrieltraining.com/speed-power-heart-rate-and-fitness/" target="_blank" rel="noopener noreferrer">Joe Friel’s output/input ratio explanation</a></p>
+        </div>
+
+        <div class="recovery-layout">
+          <div class="tracker-card">
+            <h3>Daily recovery check-in</h3>
+            <p class="tracker-hint">One short entry per day, including rest days. Saving again for the same date updates that entry.</p>
+            <form id="recovery-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="recovery-date">Date</label>
+                  <input id="recovery-date" name="date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="recovery-week">Plan week (optional)</label>
+                  <select id="recovery-week" name="week">
+                    <option value="">Not linked</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="recovery-day">Plan day</label>
+                  <select id="recovery-day" name="day">
+                    <option value="">Not linked</option>
+                    <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                    <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="recovery-sleep">Sleep · hours</label>
+                  <input id="recovery-sleep" name="sleepHours" type="number" min="0" max="24" step="0.25" required inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="recovery-quality">Sleep quality · 1–5</label>
+                  <select id="recovery-quality" name="sleepQuality">
+                    <option value="">Not recorded</option>
+                    <option value="1">1 · Very poor</option><option value="2">2</option>
+                    <option value="3">3</option><option value="4">4</option>
+                    <option value="5">5 · Very good</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="recovery-rhr">Resting HR · bpm</label>
+                  <input id="recovery-rhr" name="restingHr" type="number" min="30" max="180" step="1" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="recovery-hr">Waking HR · bpm</label>
+                  <input id="recovery-hr" name="wakingHr" type="number" min="30" max="180" step="1" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="recovery-hrv">Morning HRV · ms</label>
+                  <input id="recovery-hrv" name="hrvValue" type="number" min="0" max="500" step="0.1" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label for="recovery-hrv-type">HRV metric</label>
+                  <select id="recovery-hrv-type" name="hrvType">
+                    <option value="">Not recorded</option>
+                    <option>RMSSD</option><option>SDNN</option><option>Other / not specified</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="recovery-fatigue">Overall fatigue · 1–5</label>
+                  <select id="recovery-fatigue" name="fatigue">
+                    <option value="">Not recorded</option>
+                    <option value="1">1 · Fresh</option><option value="2">2 · Good</option>
+                    <option value="3">3 · Normal</option><option value="4">4 · Tired</option>
+                    <option value="5">5 · Very fatigued</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="recovery-soreness">Leg soreness · 0–5</label>
+                  <select id="recovery-soreness" name="soreness">
+                    <option value="">Not recorded</option>
+                    <option value="0">0 · None</option><option value="1">1</option>
+                    <option value="2">2</option><option value="3">3</option>
+                    <option value="4">4</option><option value="5">5 · Severe</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="recovery-weight">Weight · kg (optional)</label>
+                  <input id="recovery-weight" name="weight" type="number" min="35" max="250" step="0.1" inputmode="decimal">
+                </div>
+                <div class="field field-wide">
+                  <label for="recovery-notes">Anything unusual? (illness, stress, soreness)</label>
+                  <textarea id="recovery-notes" name="notes" placeholder="Short note only if it helps explain the numbers."></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Save daily check-in</button>
+                <button class="button" type="reset">Clear check-in</button>
+              </div>
+            </form>
+            <p id="recovery-status" class="status" role="status" aria-live="polite"></p>
+            <p class="recovery-note">Resting HR is the overnight/device value; waking HR and HRV are your morning readings. Enter HRV manually from the Polar/app result and keep the same metric and test routine (RMSSD/SDNN). Different methods are not directly comparable.</p>
+          </div>
+          <div class="tracker-card">
+            <h3>Recovery trends · last 4 weeks</h3>
+            <p class="tracker-hint">Small charts keep different units separate. HRV only plots the selected metric.</p>
+            <div class="field trend-filter">
+              <label for="trend-hrv-type">HRV chart metric</label>
+              <select id="trend-hrv-type">
+                <option>RMSSD</option><option>SDNN</option><option>Other / not specified</option>
+              </select>
+            </div>
+            <div class="trend-grid" id="recovery-charts" aria-live="polite"></div>
+            <h3 style="margin-top:22px">Recent daily check-ins</h3>
+            <div class="log-wrap">
+              <table class="log-table">
+                <thead><tr><th>Date</th><th>Plan slot</th><th>Sleep</th><th>Quality</th><th>Resting HR</th><th>Waking HR</th><th>HRV</th><th>Fatigue</th><th>Leg soreness</th><th>Weight</th><th>Notes / action</th></tr></thead>
+                <tbody id="recovery-rows"><tr><td class="empty-log" colspan="11">No daily check-ins yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head table-section">
+          <div><p class="section-kicker">Stored on this device</p><h2 style="font-size:1.45rem">Recent workouts</h2></div>
+        </div>
+        <div class="log-wrap">
+          <table class="log-table">
+            <thead><tr><th>Date</th><th>Session</th><th>Duration</th><th>Avg HR</th><th>Max HR</th><th>Avg power</th><th>Power/HR</th><th>RPE</th><th>Notes / action</th></tr></thead>
+            <tbody id="workout-rows"><tr><td class="empty-log" colspan="9">No workouts saved yet. Add one above or import a file.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="strength" aria-labelledby="strength-title">
+        <div class="section-head">
+          <div><p class="section-kicker">Keep the habit, manage the dose</p><h2 id="strength-title">Strength, fueling & pacing</h2></div>
+        </div>
+        <p class="section-intro">This keeps the familiar Upper A / Upper B / Lower split, but starts below the original plan’s 44-set ceiling. Keep 2–3 good reps in reserve; no grinding or failure.</p>
+        <div class="lift-grid" style="margin-top:15px">
+          <article class="lift-card"><h4>Tuesday · Lower, morning</h4><p>Squat 2×6–10 · RDL 2×8–10 · leg curl 2×10–12 · calf raise 2×10–15 · cable crunch 2 sets. Keep the evening spin easy and separate the sessions by several hours if possible.</p></article>
+          <article class="lift-card"><h4>Wednesday · Upper A, morning</h4><p>Incline DB press 2×6–10 · chest-supported row 2×8–12 · machine chest press 1–2×10–12 · pulldown 2×8–12 · lateral raise 1–2×12–20 · curls and pushdowns 1–2 sets each.</p></article>
+          <article class="lift-card"><h4>Friday · Upper B, morning</h4><p>DB overhead press 2×6–10 · neutral pulldown/pull-up 2×6–10 · cable row 2×10–12 · lateral raise 1–2×12–20 · overhead triceps and hammer curl 1–2 sets each.</p></article>
+        </div>
+        <p class="footnote">Start at the low set count for 2–3 weeks; add reps first, then small amounts of load. On recovery weeks, keep the gym visits if desired but halve sets and use lighter effort. Avoid hard leg work Friday so Saturday stays productive.</p>
+
+        <div class="two-col" style="margin-top:18px">
+          <article class="panel">
+            <h3>Flexible weight loss & fueling</h3>
+            <ul class="bullets">
+              <li>70 kg is not a performance requirement or deadline. At 78.1 kg, 0.4–0.5 kg/week is about 0.5–0.6% of body weight and is aggressive while building fitness. If weight loss remains a goal, aim for a slower trend around 0.2–0.3 kg/week; do not underfuel key or long rides, and pause the deficit if training quality, sleep, mood, or recovery worsens.</li>
+              <li>Use a 7-day weight average and review every 2–3 weeks. Slow down or pause at maintenance if strength, sleep, mood, or ride quality declines.</li>
+              <li>Do not do hard intervals fasted. For rides over about 90 minutes, start fluids and carbs early; 30–60 g carbohydrate/hour is a practical starting range for longer rides.</li>
+              <li>No fixed calorie target is set here. Fuel quality and long sessions; include protein-containing meals through the day.</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Spend less energy on the flat</h3>
+            <ul class="bullets">
+              <li>Stay sheltered; avoid taking pulls unless you choose to.</li>
+              <li>Don’t surge to close every small gap. Follow smoothly and keep effort steady.</li>
+              <li>On climbs, shift early and start controlled instead of matching every acceleration.</li>
+              <li>Choose a no-drop ride first. Practice safe wheel-following, predictable lines, and smooth gap-closing; never overlap wheels.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="callout">
+          <span class="callout-icon" aria-hidden="true">✓</span>
+          <p><strong>Track progress simply.</strong> Every few weeks, repeat the same steady benchmark at the same power and setup. A lower HR or RPE at that power—or more power at a similar HR—may indicate progress; one ride is not proof. Log ride time, session RPE, sleep/energy, and H10 HR plus power. Success is improved repeatable aerobic output, not a peak test number or a lower scale weight.</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <strong>Plan notes:</strong> The FTP field defaults to 205 W until you enter the result from your recent test; the displayed watt ranges then update. Workout intervals are prescribed as FTP percentages. A ramp test does not provide LTHR. Workout and recovery records stay in this browser unless you export them.
+      </footer>
+    </main>
+    <script>
+      (() => {
+        "use strict";
+
+        const storageKey = "cyclingPlan.workouts.v1";
+        const recoveryStorageKey = "cyclingPlan.recovery.v1";
+        const ftpStorageKey = "cyclingPlan.ftp.v1";
+        const form = document.getElementById("workout-form");
+        const recoveryForm = document.getElementById("recovery-form");
+        const fileInput = document.getElementById("workout-file");
+        const importStatus = document.getElementById("import-status");
+        const saveStatus = document.getElementById("save-status");
+        const recoveryStatus = document.getElementById("recovery-status");
+        const tableBody = document.getElementById("workout-rows");
+        const recoveryTableBody = document.getElementById("recovery-rows");
+        const coachSummary = document.getElementById("coach-summary");
+        const coachStatus = document.getElementById("coach-status");
+        const ftpInput = document.getElementById("coach-ftp");
+        const chartContainer = document.getElementById("recovery-charts");
+        const powerHrChart = document.getElementById("power-hr-chart");
+        const trendHrvType = document.getElementById("trend-hrv-type");
+        const manualMetrics = document.getElementById("manual-metrics");
+        const importedSummary = document.getElementById("imported-workout-summary");
+        let importedSourceFile = null;
+        let editingWorkoutId = null;
+        const fields = {
+          date: document.getElementById("log-date"),
+          type: document.getElementById("log-type"),
+          week: document.getElementById("log-week"),
+          day: document.getElementById("log-day"),
+          planned: document.getElementById("log-planned"),
+          outcome: document.getElementById("log-outcome"),
+          duration: document.getElementById("log-duration"),
+          distance: document.getElementById("log-distance"),
+          rpe: document.getElementById("log-rpe"),
+          avgHr: document.getElementById("log-avg-hr"),
+          maxHr: document.getElementById("log-max-hr"),
+          avgPower: document.getElementById("log-avg-power"),
+          maxPower: document.getElementById("log-max-power"),
+          cadence: document.getElementById("log-cadence"),
+          elevation: document.getElementById("log-elevation"),
+          notes: document.getElementById("log-notes"),
+        };
+        const recoveryFields = {
+          date: document.getElementById("recovery-date"),
+          week: document.getElementById("recovery-week"),
+          day: document.getElementById("recovery-day"),
+          sleepHours: document.getElementById("recovery-sleep"),
+          sleepQuality: document.getElementById("recovery-quality"),
+          restingHr: document.getElementById("recovery-rhr"),
+          wakingHr: document.getElementById("recovery-hr"),
+          hrvValue: document.getElementById("recovery-hrv"),
+          hrvType: document.getElementById("recovery-hrv-type"),
+          fatigue: document.getElementById("recovery-fatigue"),
+          soreness: document.getElementById("recovery-soreness"),
+          weight: document.getElementById("recovery-weight"),
+          notes: document.getElementById("recovery-notes"),
+        };
+
+        for (const select of [fields.week, recoveryFields.week]) {
+          for (let week = 1; week <= 18; week += 1) {
+            const option = document.createElement("option");
+            option.value = String(week);
+            option.textContent = `Week ${week}`;
+            select.append(option);
+          }
+        }
+
+        const today = new Date();
+        fields.date.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+        recoveryFields.date.value = fields.date.value;
+        fields.day.value = weekdayForDate(fields.date.value);
+        recoveryFields.day.value = fields.day.value;
+        fields.week.value = weekForDate(fields.date.value);
+        recoveryFields.week.value = fields.week.value;
+        try {
+          ftpInput.value = localStorage.getItem(ftpStorageKey) || "205";
+        } catch (error) {
+          setStatus(coachStatus, `Could not read the saved FTP reference: ${error.message}`, "error");
+        }
+
+        function setStatus(element, message, kind = "") {
+          element.textContent = message;
+          element.dataset.kind = kind;
+        }
+
+        function setManualMetricMode(imported, result = null) {
+          manualMetrics.hidden = false;
+          importedSummary.hidden = true;
+          fields.date.readOnly = false;
+          fields.duration.required = !imported;
+          fields.date.closest(".field").hidden = false;
+          fields.week.closest(".field").hidden = false;
+          fields.day.closest(".field").hidden = false;
+
+          if (!imported) {
+            importedSummary.textContent = "";
+            fields.date.readOnly = false;
+            return;
+          }
+
+          const values = [];
+          if (Number.isFinite(result?.durationSeconds)) values.push(`${Math.round(result.durationSeconds / 60)} min`);
+          if (Number.isFinite(result?.distanceMeters)) values.push(`${(result.distanceMeters / 1000).toFixed(1)} km`);
+          if (Number.isFinite(result?.avgHr)) values.push(`HR ${Math.round(result.avgHr)} bpm avg`);
+          if (Number.isFinite(result?.maxHr)) values.push(`${Math.round(result.maxHr)} bpm max`);
+          if (Number.isFinite(result?.avgPower)) values.push(`${Math.round(result.avgPower)} W avg`);
+          if (Number.isFinite(result?.maxPower)) values.push(`${Math.round(result.maxPower)} W max`);
+          if (Number.isFinite(result?.cadence)) values.push(`${Math.round(result.cadence)} rpm avg`);
+          if (Number.isFinite(result?.elevation)) values.push(`${Math.round(result.elevation)} m elevation`);
+          importedSummary.hidden = false;
+          importedSummary.textContent = values.length
+            ? `Autofilled from file: ${values.join(" · ")}. Review or edit the fields below.`
+            : "No metric summary was available in the file. Enter or review the fields below.";
+        }
+
+        function updatePowerZones() {
+          const ftp = ftpInput.valueAsNumber;
+          const zoneReference = document.getElementById("ftp-zone-reference");
+          const zones = {
+            recovery: { upper: 55 },
+            endurance: { lower: 55, upper: 75, lowerInclusive: true },
+            tempo: { lower: 75, upper: 90 },
+            "sweet-spot": { lower: 88, upper: 94, lowerInclusive: true },
+            threshold: { lower: 90, upper: 105 },
+            vo2: { lower: 105, upper: 120 },
+          };
+          if (!Number.isFinite(ftp) || ftp < 50 || ftp > 600) {
+            zoneReference.textContent = "Enter a valid FTP";
+            for (const element of document.querySelectorAll("[data-zone-watts]")) element.textContent = "Enter FTP";
+            return;
+          }
+          zoneReference.textContent = `Working reference · FTP ${ftp} W`;
+          for (const element of document.querySelectorAll("[data-zone-watts]")) {
+            const zone = zones[element.dataset.zoneWatts];
+            if (!zone) continue;
+            if (zone.lower === undefined) {
+              element.textContent = `<${Math.ceil(ftp * zone.upper / 100)} W`;
+              continue;
+            }
+            const lowerWatts = zone.lowerInclusive
+              ? Math.ceil(ftp * zone.lower / 100)
+              : Math.floor(ftp * zone.lower / 100) + 1;
+            element.textContent = `${lowerWatts}–${Math.floor(ftp * zone.upper / 100)} W`;
+          }
+        }
+        updatePowerZones();
+
+        function readWorkouts() {
+          try {
+            const value = localStorage.getItem(storageKey);
+            if (!value) return [];
+            const parsed = JSON.parse(value);
+            if (!Array.isArray(parsed)) throw new Error("Saved workout data is not a list.");
+            return parsed;
+          } catch (error) {
+            setStatus(saveStatus, `Could not read the local workout log: ${error.message}`, "error");
+            return [];
+          }
+        }
+
+        let workouts = readWorkouts();
+        function readRecovery() {
+          try {
+            const value = localStorage.getItem(recoveryStorageKey);
+            if (!value) return [];
+            const parsed = JSON.parse(value);
+            if (!Array.isArray(parsed)) throw new Error("Saved recovery data is not a list.");
+            return parsed;
+          } catch (error) {
+            setStatus(recoveryStatus, `Could not read daily check-ins: ${error.message}`, "error");
+            return [];
+          }
+        }
+
+        let recoveryEntries = readRecovery();
+        const latestHrv = [...recoveryEntries]
+          .filter(entry => Number.isFinite(entry.hrvValue) && entry.hrvType)
+          .sort((a, b) => b.date.localeCompare(a.date))[0];
+        if (latestHrv) trendHrvType.value = latestHrv.hrvType;
+
+        function saveWorkouts() {
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(workouts));
+            setStatus(saveStatus, "Saved in this browser.", "success");
+            return true;
+          } catch (error) {
+            setStatus(saveStatus, `Could not save locally: ${error.message}. Export or try another browser.`, "error");
+            return false;
+          }
+        }
+
+        function saveRecovery() {
+          try {
+            localStorage.setItem(recoveryStorageKey, JSON.stringify(recoveryEntries));
+            setStatus(recoveryStatus, "Daily check-in saved in this browser.", "success");
+            return true;
+          } catch (error) {
+            setStatus(recoveryStatus, `Could not save this check-in locally: ${error.message}.`, "error");
+            return false;
+          }
+        }
+
+        function formatNumber(value, suffix = "") {
+          return value === null || value === undefined || value === "" ? "—" : `${value}${suffix}`;
+        }
+
+        function powerHrRatio(workout) {
+          if (workout.type === "Strength / gym" ||
+            !Number.isFinite(workout.avgPower) || workout.avgPower <= 0 ||
+            !Number.isFinite(workout.avgHr) || workout.avgHr <= 0) return null;
+          return workout.avgPower / workout.avgHr;
+        }
+
+        function renderWorkouts() {
+          const sorted = [...workouts].sort((a, b) => b.date.localeCompare(a.date));
+          tableBody.replaceChildren();
+
+          if (!sorted.length) {
+            const row = tableBody.insertRow();
+            const cell = row.insertCell();
+            cell.colSpan = 9;
+            cell.className = "empty-log";
+            cell.textContent = "No workouts saved yet. Add one above or import a file.";
+          } else {
+            for (const workout of sorted) {
+              const row = tableBody.insertRow();
+              const date = row.insertCell();
+              date.textContent = workout.date || "—";
+              const type = row.insertCell();
+              type.append(document.createTextNode(workout.type || "Cycling"));
+              if (workout.planned || workout.outcome) {
+                const planned = document.createElement("small");
+                planned.style.display = "block";
+                planned.textContent = [workout.outcome || "Completed", workout.planned].filter(Boolean).join(" · ");
+                type.append(planned);
+              }
+              if (workout.sourceFile) {
+                const badge = document.createElement("span");
+                badge.className = "source-tag";
+                badge.textContent = "file";
+                type.append(badge);
+              }
+              row.insertCell().textContent = formatNumber(workout.duration, " min");
+              row.insertCell().textContent = formatNumber(workout.avgHr, " bpm");
+              row.insertCell().textContent = formatNumber(workout.maxHr, " bpm");
+              row.insertCell().textContent = formatNumber(workout.avgPower, " W");
+              const ratio = powerHrRatio(workout);
+              row.insertCell().textContent = ratio === null ? "—" : `${ratio.toFixed(2)} W/bpm`;
+              row.insertCell().textContent = formatNumber(workout.rpe, "/10");
+              const actionCell = row.insertCell();
+              const note = document.createElement("span");
+              note.textContent = workout.notes || workout.sourceFile || "";
+              actionCell.append(note);
+              const remove = document.createElement("button");
+              remove.className = "delete-entry";
+              remove.type = "button";
+              remove.dataset.removeId = workout.id;
+              remove.textContent = "Delete";
+              remove.setAttribute("aria-label", `Delete workout from ${workout.date}`);
+              const edit = document.createElement("button");
+              edit.className = "edit-entry";
+              edit.type = "button";
+              edit.dataset.editId = workout.id;
+              edit.textContent = "Edit";
+              edit.setAttribute("aria-label", `Edit workout from ${workout.date}`);
+              actionCell.append(edit, document.createTextNode(" · "));
+              actionCell.append(remove);
+            }
+          }
+
+          document.getElementById("summary-count").textContent = String(workouts.length);
+          const now = new Date();
+          const sevenDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+          const minutes = workouts.reduce((total, item) => {
+            const date = new Date(`${item.date}T12:00:00`);
+            const isCycling = item.type !== "Strength / gym";
+            return isCycling && date >= sevenDaysAgo && date <= now ? total + Number(item.duration || 0) : total;
+          }, 0);
+          document.getElementById("summary-hours").textContent = `${(minutes / 60).toFixed(minutes % 60 ? 1 : 0)} h`;
+          const recentWakingHr = recoveryEntries.filter(item => Number(item.wakingHr) > 0 && item.date >= localDateText(sevenDaysAgo) && item.date <= localDateText(now));
+          const averageHr = recentWakingHr.length
+            ? Math.round(recentWakingHr.reduce((total, item) => total + Number(item.wakingHr), 0) / recentWakingHr.length)
+            : null;
+          document.getElementById("summary-hr").textContent = averageHr ? `${averageHr} bpm` : "—";
+          renderPlanEntries();
+          renderPowerHrChart();
+        }
+
+        function createPlanStatusBadge(label, state, iconText) {
+          const badge = document.createElement("span");
+          badge.className = `session-status-badge ${state}`;
+          badge.setAttribute("aria-label", label);
+          const icon = document.createElement("span");
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = iconText;
+          badge.append(icon, document.createTextNode(label));
+          return badge;
+        }
+
+        function renderRecovery() {
+          const sorted = [...recoveryEntries].sort((a, b) => b.date.localeCompare(a.date));
+          recoveryTableBody.replaceChildren();
+          if (!sorted.length) {
+            const row = recoveryTableBody.insertRow();
+            const cell = row.insertCell();
+            cell.colSpan = 11;
+            cell.className = "empty-log";
+            cell.textContent = "No daily check-ins yet.";
+            renderRecoveryCharts();
+            renderWorkouts();
+            return;
+          }
+          for (const entry of sorted) {
+            const row = recoveryTableBody.insertRow();
+            row.insertCell().textContent = entry.date;
+            row.insertCell().textContent = [entry.week ? `W${entry.week}` : "", entry.day || ""].filter(Boolean).join(" · ") || "—";
+            row.insertCell().textContent = formatNumber(entry.sleepHours, " h");
+            row.insertCell().textContent = formatNumber(entry.sleepQuality, "/5");
+            row.insertCell().textContent = formatNumber(entry.restingHr, " bpm");
+            row.insertCell().textContent = formatNumber(entry.wakingHr, " bpm");
+            row.insertCell().textContent = entry.hrvValue === null || entry.hrvValue === undefined
+              ? "—"
+              : `${entry.hrvValue} ms${entry.hrvType ? ` · ${entry.hrvType}` : ""}`;
+            row.insertCell().textContent = formatNumber(entry.fatigue, "/5");
+            row.insertCell().textContent = formatNumber(entry.soreness, "/5");
+            row.insertCell().textContent = formatNumber(entry.weight, " kg");
+            const actionCell = row.insertCell();
+            const note = document.createElement("span");
+            note.textContent = entry.notes || "";
+            actionCell.append(note);
+            const remove = document.createElement("button");
+            remove.className = "delete-entry";
+            remove.type = "button";
+            remove.dataset.removeRecoveryDate = entry.date;
+            remove.textContent = "Delete";
+            remove.setAttribute("aria-label", `Delete recovery check-in from ${entry.date}`);
+            actionCell.append(document.createTextNode(" "));
+            actionCell.append(remove);
+          }
+          renderRecoveryCharts();
+          renderWorkouts();
+        }
+
+        function weekdayForDate(dateText) {
+          if (!dateText) return "";
+          const [year, month, day] = dateText.split("-").map(Number);
+          return new Date(year, month - 1, day).toLocaleDateString("en-US", { weekday: "long" });
+        }
+
+        function localDateText(date) {
+          return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+        }
+
+        function renderPlanEntries() {
+          document.querySelectorAll(".week-body > .tracked-session").forEach(element => element.remove());
+          document.querySelectorAll(".session .logged-results").forEach(element => element.remove());
+          document.querySelectorAll(".session .session-status").forEach(element => element.remove());
+
+          for (const weekCard of document.querySelectorAll(".week")) {
+            const heading = weekCard.querySelector(".week-id")?.textContent || "";
+            const week = heading.match(/Week\s+(\d+)/i)?.[1];
+            if (!week) continue;
+
+            const weekBody = weekCard.querySelector(".week-body");
+            const sessions = new Map(
+              [...weekBody.querySelectorAll(".session")].map(session => [
+                session.querySelector(".session-label")?.textContent.trim().toLowerCase(),
+                session,
+              ]),
+            );
+            const weekWorkouts = workouts.filter(item => String(item.week) === week && item.day);
+            const weekRecovery = recoveryEntries.filter(item => String(item.week) === week && item.day);
+            const dayOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+            for (const session of sessions.values()) {
+              if (session.classList.contains("tracked-session")) continue;
+              const day = session.querySelector(".session-label")?.textContent.trim();
+              const description = session.querySelector("p");
+              if (!day || !description) continue;
+
+              const rideEntries = weekWorkouts.filter(item => item.day === day && item.type !== "Strength / gym");
+              const outcomes = rideEntries.map(item => item.outcome || "Completed");
+              let completion = { label: "Not logged", state: "pending", icon: "○" };
+              if (outcomes.length && outcomes.every(outcome => outcome === "Completed")) {
+                completion = { label: "Completed", state: "complete", icon: "✓" };
+              } else if (outcomes.length && outcomes.every(outcome => outcome === "Skipped")) {
+                completion = { label: "Skipped", state: "skipped", icon: "×" };
+              } else if (outcomes.length === 1) {
+                completion = outcomes[0] === "Partial"
+                  ? { label: "Partial", state: "partial", icon: "◐" }
+                  : { label: "Modified", state: "partial", icon: "↗" };
+              } else if (outcomes.length > 1) {
+                const completedCount = outcomes.filter(outcome => outcome === "Completed").length;
+                completion = { label: `${completedCount}/${outcomes.length} completed`, state: "partial", icon: "◐" };
+              }
+
+              const status = document.createElement("span");
+              status.className = "session-status";
+              status.append(createPlanStatusBadge(completion.label, completion.state, completion.icon));
+              if (rideEntries.length) {
+                const fileImported = rideEntries.some(item => typeof item.sourceFile === "string" && item.sourceFile.trim());
+                status.append(createPlanStatusBadge(
+                  fileImported ? "File imported" : "No file imported",
+                  fileImported ? "file" : "no-file",
+                  fileImported ? "↑" : "○",
+                ));
+              }
+              description.append(status);
+            }
+            const days = [...new Set([...weekWorkouts, ...weekRecovery].map(item => item.day))]
+              .sort((a, b) => dayOrder.indexOf(a) - dayOrder.indexOf(b));
+
+            for (const day of days) {
+              const key = day.toLowerCase();
+              let session = sessions.get(key);
+              if (!session) {
+                session = document.createElement("div");
+                session.className = "session tracked-session";
+                const label = document.createElement("span");
+                label.className = "session-label";
+                label.textContent = day;
+                session.append(label);
+                weekBody.append(session);
+                sessions.set(key, session);
+              }
+
+              const results = document.createElement("div");
+              results.className = "logged-results";
+              session.append(results);
+
+              for (const workout of weekWorkouts.filter(item => item.day === day)) {
+                const card = document.createElement("div");
+                card.className = "logged-entry";
+                const title = document.createElement("strong");
+                title.textContent = `${workout.outcome || "Completed"} · ${workout.type || "Workout"}`;
+                card.append(title);
+                const metrics = [
+                  formatNumber(workout.duration, " min"),
+                  Number.isFinite(workout.avgHr) ? `HR ${workout.avgHr} bpm avg` : "",
+                  Number.isFinite(workout.avgPower) ? `${workout.avgPower} W avg` : "",
+                  powerHrRatio(workout) === null ? "" : `${powerHrRatio(workout).toFixed(2)} W/bpm`,
+                  workout.rpe !== null && workout.rpe !== undefined ? `RPE ${workout.rpe}/10` : "",
+                ].filter(Boolean);
+                const details = document.createElement("p");
+                details.textContent = [workout.planned, ...metrics].filter(Boolean).join(" · ");
+                card.append(details);
+                if (workout.notes || workout.sourceFile) {
+                  const notes = document.createElement("p");
+                  notes.textContent = [workout.notes, workout.sourceFile].filter(Boolean).join(" · ");
+                  card.append(notes);
+                }
+                results.append(card);
+              }
+
+              for (const entry of weekRecovery.filter(item => item.day === day)) {
+                const card = document.createElement("div");
+                card.className = "logged-entry recovery-log-entry";
+                const title = document.createElement("strong");
+                title.textContent = `Morning check-in · ${entry.date}`;
+                card.append(title);
+                const hrv = Number.isFinite(entry.hrvValue)
+                  ? `HRV ${entry.hrvValue} ms${entry.hrvType ? ` ${entry.hrvType}` : ""}`
+                  : "";
+                const metrics = [
+                  Number.isFinite(entry.restingHr) ? `RHR ${entry.restingHr} bpm` : "",
+                  Number.isFinite(entry.wakingHr) ? `Waking HR ${entry.wakingHr} bpm` : "",
+                  hrv,
+                  Number.isFinite(entry.sleepHours) ? `Sleep ${entry.sleepHours} h` : "",
+                ].filter(Boolean);
+                const details = document.createElement("p");
+                details.textContent = metrics.join(" · ") || "No numeric recovery values recorded.";
+                card.append(details);
+                results.append(card);
+              }
+            }
+          }
+        }
+
+        function renderTrendCard(title, key, unit, color, entries, description = "Daily readings · last 28 days") {
+          const card = document.createElement("article");
+          card.className = "trend-card";
+          const heading = document.createElement("h4");
+          heading.textContent = title;
+          card.append(heading);
+          const subtitle = document.createElement("p");
+          subtitle.textContent = description;
+          card.append(subtitle);
+
+          const values = entries
+            .filter(entry => Number.isFinite(entry[key]) && entry.date)
+            .sort((a, b) => a.date.localeCompare(b.date))
+            .map(entry => ({ date: entry.date, value: Number(entry[key]) }));
+          if (!values.length) {
+            const empty = document.createElement("div");
+            empty.className = "chart-empty";
+            empty.textContent = "Add dated check-ins to see this trend.";
+            card.append(empty);
+            return card;
+          }
+
+          const namespace = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(namespace, "svg");
+          svg.setAttribute("class", "trend-svg");
+          svg.setAttribute("viewBox", "0 0 480 170");
+          svg.setAttribute("role", "img");
+          svg.setAttribute("aria-label", `${title} over the last 28 days`);
+          const left = 42, right = 12, top = 12, bottom = 28;
+          const plotWidth = 480 - left - right;
+          const plotHeight = 170 - top - bottom;
+          const rawMin = Math.min(...values.map(item => item.value));
+          const rawMax = Math.max(...values.map(item => item.value));
+          const spread = rawMax - rawMin;
+          const padding = spread === 0 ? Math.max(Math.abs(rawMin) * 0.08, 1) : spread * 0.14;
+          const min = Math.max(0, rawMin - padding);
+          const max = rawMax + padding;
+          const range = Math.max(max - min, 1);
+          const x = index => values.length === 1 ? left + plotWidth / 2 : left + index * plotWidth / (values.length - 1);
+          const y = value => top + (max - value) * plotHeight / range;
+
+          for (let tick = 0; tick <= 3; tick += 1) {
+            const value = min + range * tick / 3;
+            const yPosition = y(value);
+            const line = document.createElementNS(namespace, "line");
+            line.setAttribute("x1", String(left));
+            line.setAttribute("x2", String(left + plotWidth));
+            line.setAttribute("y1", String(yPosition));
+            line.setAttribute("y2", String(yPosition));
+            line.setAttribute("stroke", "#e4ece9");
+            line.setAttribute("stroke-width", "1");
+            svg.append(line);
+            const label = document.createElementNS(namespace, "text");
+            label.setAttribute("x", String(left - 7));
+            label.setAttribute("y", String(yPosition + 3));
+            label.setAttribute("text-anchor", "end");
+            label.textContent = String(Number(value.toFixed(unit === "h" || unit === "ms" ? 1 : 0)));
+            svg.append(label);
+          }
+
+          const path = document.createElementNS(namespace, "polyline");
+          path.setAttribute("points", values.map((item, index) => `${x(index)},${y(item.value)}`).join(" "));
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", color);
+          path.setAttribute("stroke-width", "2.5");
+          path.setAttribute("stroke-linecap", "round");
+          path.setAttribute("stroke-linejoin", "round");
+          svg.append(path);
+
+          values.forEach((item, index) => {
+            const circle = document.createElementNS(namespace, "circle");
+            circle.setAttribute("cx", String(x(index)));
+            circle.setAttribute("cy", String(y(item.value)));
+            circle.setAttribute("r", "3.5");
+            circle.setAttribute("fill", color);
+            const tooltip = document.createElementNS(namespace, "title");
+            tooltip.textContent = `${item.date}: ${item.value} ${unit}`;
+            circle.append(tooltip);
+            svg.append(circle);
+          });
+
+          for (const index of [...new Set([0, Math.floor((values.length - 1) / 2), values.length - 1])]) {
+            const label = document.createElementNS(namespace, "text");
+            label.setAttribute("x", String(x(index)));
+            label.setAttribute("y", "164");
+            label.setAttribute("text-anchor", index === 0 ? "start" : index === values.length - 1 ? "end" : "middle");
+            label.textContent = values[index].date.slice(5);
+            svg.append(label);
+          }
+          card.append(svg);
+          return card;
+        }
+
+        function renderRecoveryCharts() {
+          chartContainer.replaceChildren();
+          const current = new Date();
+          const cutoff = localDateText(new Date(current.getFullYear(), current.getMonth(), current.getDate() - 27));
+          const recent = recoveryEntries.filter(entry => entry.date >= cutoff && entry.date <= localDateText(current));
+          const selectedHrv = trendHrvType.value;
+          const hrvEntries = recent.filter(entry => entry.hrvType === selectedHrv);
+          chartContainer.append(
+            renderTrendCard("Resting HR", "restingHr", "bpm", "#2d7f72", recent),
+            renderTrendCard("Waking HR", "wakingHr", "bpm", "#326fa8", recent),
+            renderTrendCard(`HRV · ${selectedHrv}`, "hrvValue", "ms", "#8b5aa1", hrvEntries, `Only ${selectedHrv} readings · last 28 days`),
+            renderTrendCard("Sleep duration", "sleepHours", "h", "#c18a32", recent),
+          );
+        }
+
+        function renderPowerHrChart() {
+          powerHrChart.replaceChildren();
+          const values = workouts
+            .filter(workout => workout.type === "Aerobic benchmark")
+            .map(workout => ({ workout, ratio: powerHrRatio(workout) }))
+            .filter(item => item.ratio !== null && item.workout.date)
+            .sort((a, b) => a.workout.date.localeCompare(b.workout.date));
+
+          if (!values.length) {
+            const empty = document.createElement("div");
+            empty.className = "chart-empty";
+            empty.textContent = "Log workouts as Aerobic benchmark with average power and HR to see this trend.";
+            powerHrChart.append(empty);
+            return;
+          }
+
+          const namespace = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(namespace, "svg");
+          svg.setAttribute("class", "trend-svg");
+          svg.setAttribute("viewBox", "0 0 480 190");
+          svg.setAttribute("role", "img");
+          svg.setAttribute("aria-label", "Average power divided by average heart rate across logged aerobic benchmark rides");
+          const left = 54, right = 12, top = 14, bottom = 32;
+          const plotWidth = 480 - left - right;
+          const plotHeight = 190 - top - bottom;
+          const rawMin = Math.min(...values.map(item => item.ratio));
+          const rawMax = Math.max(...values.map(item => item.ratio));
+          const spread = rawMax - rawMin;
+          const padding = spread === 0 ? Math.max(Math.abs(rawMin) * 0.08, 0.05) : spread * 0.14;
+          const min = Math.max(0, rawMin - padding);
+          const max = rawMax + padding;
+          const range = Math.max(max - min, 0.01);
+          const x = index => values.length === 1 ? left + plotWidth / 2 : left + index * plotWidth / (values.length - 1);
+          const y = value => top + (max - value) * plotHeight / range;
+
+          for (let tick = 0; tick <= 3; tick += 1) {
+            const value = min + range * tick / 3;
+            const yPosition = y(value);
+            const line = document.createElementNS(namespace, "line");
+            line.setAttribute("x1", String(left));
+            line.setAttribute("x2", String(left + plotWidth));
+            line.setAttribute("y1", String(yPosition));
+            line.setAttribute("y2", String(yPosition));
+            line.setAttribute("stroke", "#e4ece9");
+            line.setAttribute("stroke-width", "1");
+            svg.append(line);
+            const label = document.createElementNS(namespace, "text");
+            label.setAttribute("x", String(left - 8));
+            label.setAttribute("y", String(yPosition + 3));
+            label.setAttribute("text-anchor", "end");
+            label.textContent = value.toFixed(2);
+            svg.append(label);
+          }
+
+          const path = document.createElementNS(namespace, "polyline");
+          path.setAttribute("points", values.map((item, index) => `${x(index)},${y(item.ratio)}`).join(" "));
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", "#2d7f72");
+          path.setAttribute("stroke-width", "2.5");
+          path.setAttribute("stroke-linecap", "round");
+          path.setAttribute("stroke-linejoin", "round");
+          svg.append(path);
+
+          values.forEach((item, index) => {
+            const circle = document.createElementNS(namespace, "circle");
+            circle.setAttribute("cx", String(x(index)));
+            circle.setAttribute("cy", String(y(item.ratio)));
+            circle.setAttribute("r", "4");
+            circle.setAttribute("fill", "#2d7f72");
+            const tooltip = document.createElementNS(namespace, "title");
+            tooltip.textContent = `${item.workout.date}: ${item.workout.avgPower} W ÷ ${item.workout.avgHr} bpm = ${item.ratio.toFixed(2)} W/bpm`;
+            circle.append(tooltip);
+            svg.append(circle);
+          });
+
+          for (const index of [...new Set([0, Math.floor((values.length - 1) / 2), values.length - 1])]) {
+            const label = document.createElementNS(namespace, "text");
+            label.setAttribute("x", String(x(index)));
+            label.setAttribute("y", "182");
+            label.setAttribute("text-anchor", index === 0 ? "start" : index === values.length - 1 ? "end" : "middle");
+            label.textContent = values[index].workout.date.slice(5);
+            svg.append(label);
+          }
+          powerHrChart.append(svg);
+        }
+
+        function numberFrom(formData, name) {
+          const value = formData.get(name);
+          return value === "" || value === null ? null : Number(value);
+        }
+
+        function weekForDate(dateText) {
+          if (!dateText) return "";
+          const parts = dateText.split("-").map(Number);
+          if (parts.length !== 3 || parts.some(part => !Number.isInteger(part))) return "";
+          const dateValue = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+          if (!Number.isFinite(dateValue) || new Date(dateValue).toISOString().slice(0, 10) !== dateText) return "";
+          const start = Date.UTC(2026, 10, 30);
+          const day = (dateValue - start) / 86400000;
+          return day >= 0 && day < 126 ? String(Math.floor(day / 7) + 1) : "";
+        }
+
+        function initializeWeekCarousel() {
+          if (document.body.classList.contains("full-page")) return;
+          const cards = [...document.querySelectorAll(".week")];
+          const strip = document.getElementById("plan-weeks");
+          if (!cards.length || !strip) return;
+
+          for (const block of document.querySelectorAll(".block")) {
+            if (block.querySelector(".week")) block.classList.add("week-source");
+          }
+          for (const card of cards) {
+            strip.append(card);
+            const heading = card.querySelector(".week-id")?.textContent || "";
+            card.dataset.planWeek = heading.match(/Week\s+(\d+)/i)?.[1] || "";
+            card.setAttribute("tabindex", "-1");
+            for (const detail of card.querySelectorAll(".session small")) {
+              const wrapper = document.createElement("details");
+              const summary = document.createElement("summary");
+              summary.textContent = "Details";
+              wrapper.append(summary, detail);
+              detail.parentElement.append(wrapper);
+            }
+          }
+
+          const previousButton = document.getElementById("previous-week");
+          const currentButton = document.getElementById("current-week");
+          const nextButton = document.getElementById("next-week");
+          let activeIndex = 0;
+
+          function updateNavigation(index) {
+            activeIndex = Math.max(0, Math.min(cards.length - 1, index));
+            cards.forEach((card, cardIndex) => {
+              card.classList.toggle("is-active", cardIndex === activeIndex);
+              card.hidden = cardIndex !== activeIndex;
+            });
+            currentButton.textContent = `Week ${cards[activeIndex].dataset.planWeek} of 18`;
+            previousButton.disabled = activeIndex === 0;
+            nextButton.disabled = activeIndex === cards.length - 1;
+          }
+
+          function scrollToCard(index) {
+            updateNavigation(index);
+            cards[Math.max(0, Math.min(cards.length - 1, index))].scrollIntoView({ block: "nearest", inline: "nearest" });
+          }
+
+          previousButton.addEventListener("click", () => scrollToCard(activeIndex - 1));
+          nextButton.addEventListener("click", () => scrollToCard(activeIndex + 1));
+          currentButton.addEventListener("click", () => scrollToCard(activeIndex));
+
+          const localToday = localDateText(today);
+          const detectedWeek = weekForDate(localToday);
+          let initialIndex = 0;
+          if (detectedWeek) {
+            initialIndex = cards.findIndex(card => card.dataset.planWeek === detectedWeek);
+            if (initialIndex < 0) initialIndex = 0;
+          } else if (localToday > "2027-04-04") {
+            initialIndex = cards.length - 1;
+          }
+          scrollToCard(initialIndex);
+        }
+
+        form.addEventListener("reset", () => {
+          window.setTimeout(() => {
+            fields.date.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+            fields.week.value = weekForDate(fields.date.value);
+            fields.day.value = weekdayForDate(fields.date.value);
+            fileInput.value = "";
+            importedSourceFile = null;
+            editingWorkoutId = null;
+            form.querySelector('button[type="submit"]').textContent = "Save workout";
+            delete fileInput.dataset.sourceFile;
+            setStatus(importStatus, "");
+            setManualMetricMode(false);
+          }, 0);
+        });
+
+        recoveryFields.date.addEventListener("change", () => {
+          const date = recoveryFields.date.value;
+          const entry = recoveryEntries.find(item => item.date === date);
+          for (const [key, field] of Object.entries(recoveryFields)) {
+            if (key !== "date") field.value = entry?.[key] ?? "";
+          }
+          recoveryFields.week.value = entry?.week || weekForDate(date);
+          recoveryFields.day.value = entry?.day || weekdayForDate(date);
+          setStatus(recoveryStatus, entry ? "Loaded the saved check-in for this date. Save to update it." : "");
+        });
+
+        trendHrvType.addEventListener("change", renderRecoveryCharts);
+
+        fields.date.addEventListener("change", () => {
+          fields.week.value = weekForDate(fields.date.value);
+          fields.day.value = weekdayForDate(fields.date.value);
+        });
+
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          const data = new FormData(form);
+          const avgHr = numberFrom(data, "avgHr");
+          const maxHr = numberFrom(data, "maxHr");
+          if (avgHr && maxHr && maxHr < avgHr) {
+            setStatus(saveStatus, "Maximum HR cannot be lower than average HR.", "error");
+            fields.maxHr.focus();
+            return;
+          }
+
+          const workout = {
+            id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+            date: data.get("date"),
+            type: data.get("type"),
+            week: data.get("week") || null,
+            day: data.get("day") || null,
+            planned: String(data.get("planned") || "").trim(),
+            outcome: data.get("outcome"),
+            duration: numberFrom(data, "duration"),
+            distance: numberFrom(data, "distance"),
+            rpe: numberFrom(data, "rpe"),
+            avgHr,
+            maxHr,
+            avgPower: numberFrom(data, "avgPower"),
+            maxPower: numberFrom(data, "maxPower"),
+            cadence: numberFrom(data, "cadence"),
+            elevation: numberFrom(data, "elevation"),
+            notes: String(data.get("notes") || "").trim(),
+            sourceFile: importedSourceFile,
+          };
+
+          const previousWorkouts = workouts;
+          if (editingWorkoutId) {
+            workouts = workouts.map(item => item.id === editingWorkoutId ? { ...item, ...workout, id: editingWorkoutId } : item);
+          } else {
+            workouts = [...workouts, workout];
+          }
+          if (saveWorkouts()) {
+            renderWorkouts();
+            form.reset();
+            fileInput.value = "";
+            setStatus(importStatus, "");
+          } else {
+            workouts = previousWorkouts;
+          }
+        });
+
+        tableBody.addEventListener("click", event => {
+          const editButton = event.target.closest("button[data-edit-id]");
+          if (editButton) {
+            const workout = workouts.find(item => item.id === editButton.dataset.editId);
+            if (!workout) return;
+            editingWorkoutId = workout.id;
+            for (const [key, field] of Object.entries(fields)) field.value = workout[key] ?? "";
+            importedSourceFile = workout.sourceFile || null;
+            if (importedSourceFile) {
+              setManualMetricMode(true, {
+                durationSeconds: Number.isFinite(workout.duration) ? workout.duration * 60 : null,
+                distanceMeters: Number.isFinite(workout.distance) ? workout.distance * 1000 : null,
+                avgHr: workout.avgHr,
+                maxHr: workout.maxHr,
+                avgPower: workout.avgPower,
+                maxPower: workout.maxPower,
+                cadence: workout.cadence,
+                elevation: workout.elevation,
+              });
+            } else {
+              setManualMetricMode(false);
+            }
+            form.querySelector('button[type="submit"]').textContent = "Update workout";
+            setStatus(saveStatus, `Editing workout from ${workout.date}. Save to apply changes.`);
+            form.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (!importedSourceFile) fields.date.focus({ preventScroll: true });
+            return;
+          }
+          const button = event.target.closest("button[data-remove-id]");
+          if (!button) return;
+          const previousWorkouts = workouts;
+          workouts = workouts.filter(item => item.id !== button.dataset.removeId);
+          if (saveWorkouts()) renderWorkouts();
+          else workouts = previousWorkouts;
+        });
+
+        recoveryForm.addEventListener("reset", () => {
+          window.setTimeout(() => {
+            recoveryFields.date.value = localDateText(today);
+            recoveryFields.week.value = weekForDate(recoveryFields.date.value);
+            recoveryFields.day.value = weekdayForDate(recoveryFields.date.value);
+            setStatus(recoveryStatus, "");
+          }, 0);
+        });
+
+        recoveryForm.addEventListener("submit", event => {
+          event.preventDefault();
+          const data = new FormData(recoveryForm);
+          const hrvValue = numberFrom(data, "hrvValue");
+          if (hrvValue !== null && !data.get("hrvType")) {
+            setStatus(recoveryStatus, "Choose the HRV metric shown by your measurement app (or select Other / not specified).", "error");
+            recoveryFields.hrvType.focus();
+            return;
+          }
+          const entry = {
+            date: data.get("date"),
+            week: data.get("week") || null,
+            day: data.get("day") || null,
+            sleepHours: numberFrom(data, "sleepHours"),
+            sleepQuality: numberFrom(data, "sleepQuality"),
+            restingHr: numberFrom(data, "restingHr"),
+            wakingHr: numberFrom(data, "wakingHr"),
+            hrvValue,
+            hrvType: data.get("hrvType") || null,
+            fatigue: numberFrom(data, "fatigue"),
+            soreness: numberFrom(data, "soreness"),
+            weight: numberFrom(data, "weight"),
+            notes: String(data.get("notes") || "").trim(),
+          };
+          const previousEntries = recoveryEntries;
+          recoveryEntries = recoveryEntries.filter(item => item.date !== entry.date);
+          recoveryEntries.push(entry);
+          if (saveRecovery()) {
+            if (entry.hrvType) trendHrvType.value = entry.hrvType;
+            renderRecovery();
+          } else {
+            recoveryEntries = previousEntries;
+          }
+        });
+
+        recoveryTableBody.addEventListener("click", event => {
+          const button = event.target.closest("button[data-remove-recovery-date]");
+          if (!button) return;
+          const previousEntries = recoveryEntries;
+          recoveryEntries = recoveryEntries.filter(item => item.date !== button.dataset.removeRecoveryDate);
+          if (saveRecovery()) renderRecovery();
+          else recoveryEntries = previousEntries;
+        });
+
+        document.getElementById("clear-log").addEventListener("click", () => {
+          if (!workouts.length && !recoveryEntries.length) {
+            setStatus(saveStatus, "There is no saved training data to clear.");
+            return;
+          }
+          if (!window.confirm("Delete all saved workout and recovery data from this browser? Export the JSON first if you may want it later.")) return;
+          const previousWorkouts = workouts;
+          const previousRecovery = recoveryEntries;
+          workouts = [];
+          recoveryEntries = [];
+          try {
+            localStorage.removeItem(storageKey);
+            localStorage.removeItem(recoveryStorageKey);
+            localStorage.removeItem(ftpStorageKey);
+            ftpInput.value = "205";
+            setStatus(saveStatus, "All saved training data cleared.", "success");
+            setStatus(recoveryStatus, "");
+            renderRecovery();
+          } catch (error) {
+            workouts = previousWorkouts;
+            recoveryEntries = previousRecovery;
+            setStatus(saveStatus, `Could not clear local data: ${error.message}`, "error");
+          }
+        });
+
+        ftpInput.addEventListener("change", () => {
+          if (!ftpInput.reportValidity()) return;
+          updatePowerZones();
+          try {
+            localStorage.setItem(ftpStorageKey, ftpInput.value);
+            setStatus(coachStatus, "FTP reference saved locally; it will be included in the coaching check-in.", "success");
+          } catch (error) {
+            setStatus(coachStatus, `Could not save FTP reference locally: ${error.message}`, "error");
+          }
+        });
+
+        function downloadFile(name, content, mimeType) {
+          const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = name;
+          link.click();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        document.getElementById("export-json").addEventListener("click", () => {
+          const data = { version: 1, ftp: Number(ftpInput.value), workouts, recovery: recoveryEntries };
+          downloadFile("cycling-training-data.json", JSON.stringify(data, null, 2), "application/json");
+        });
+
+        document.getElementById("export-csv").addEventListener("click", () => {
+          const columns = ["recordType", "date", "type", "week", "day", "planned", "outcome", "duration", "distance", "avgHr", "maxHr", "avgPower", "powerHrRatio", "maxPower", "cadence", "elevation", "rpe", "sleepHours", "sleepQuality", "restingHr", "wakingHr", "hrvValue", "hrvType", "fatigue", "soreness", "weight", "notes", "sourceFile"];
+          const quote = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
+          const rows = [
+            ...workouts.map(item => ({ ...item, powerHrRatio: powerHrRatio(item), recordType: "workout" })),
+            ...recoveryEntries.map(item => ({ ...item, recordType: "recovery" })),
+          ];
+          const csv = [columns.join(","), ...rows.map(item => columns.map(key => quote(item[key])).join(","))].join("\r\n");
+          downloadFile("cycling-training-data.csv", csv, "text/csv;charset=utf-8");
+        });
+
+        function coachingSummary() {
+          const currentDate = new Date();
+          const todayText = localDateText(currentDate);
+          const cutoff = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() - 13);
+          const cutoffText = localDateText(cutoff);
+          const recentWorkouts = workouts
+            .filter(item => item.date >= cutoffText && item.date <= todayText)
+            .sort((a, b) => a.date.localeCompare(b.date));
+          const recentRecovery = recoveryEntries
+            .filter(item => item.date >= cutoffText && item.date <= todayText)
+            .sort((a, b) => a.date.localeCompare(b.date));
+          const lines = [
+            `Cycling coaching check-in · ${cutoffText} to ${todayText}`,
+            `Current FTP reference: ${ftpInput.value || "not recorded"} W.`,
+            "",
+            "WORKOUTS",
+          ];
+          if (!recentWorkouts.length) lines.push("No workouts logged in this period.");
+          for (const item of recentWorkouts) {
+            const session = [item.type, item.outcome || "Completed", item.week ? `Week ${item.week}` : "", item.day, item.planned].filter(Boolean).join(" · ");
+            const stats = [
+              formatNumber(item.duration, " min"),
+              formatNumber(item.distance, " km"),
+              `HR ${formatNumber(item.avgHr)}/${formatNumber(item.maxHr)} avg/max`,
+              `Power ${formatNumber(item.avgPower)}/${formatNumber(item.maxPower)} W avg/max`,
+              powerHrRatio(item) === null ? "" : `Power/HR ${powerHrRatio(item).toFixed(2)} W/bpm`,
+              `RPE ${formatNumber(item.rpe)}/10`,
+            ];
+            lines.push(`- ${item.date} · ${session || "Workout"} · ${stats.join(" · ")}`);
+            if (item.notes) lines.push(`  Notes: ${item.notes}`);
+          }
+          lines.push("", "DAILY RECOVERY");
+          if (!recentRecovery.length) lines.push("No daily recovery check-ins in this period.");
+          for (const item of recentRecovery) {
+            const stats = [
+              `plan slot ${item.week ? `Week ${item.week}` : "—"} ${item.day || ""}`.trim(),
+              `sleep ${formatNumber(item.sleepHours, " h")}`,
+              `quality ${formatNumber(item.sleepQuality)}/5`,
+              `resting HR ${formatNumber(item.restingHr, " bpm")}`,
+              `waking HR ${formatNumber(item.wakingHr, " bpm")}`,
+              `HRV ${formatNumber(item.hrvValue, " ms")}${item.hrvType ? ` ${item.hrvType}` : ""}`,
+              `fatigue ${formatNumber(item.fatigue)}/5`,
+              `leg soreness ${formatNumber(item.soreness)}/5`,
+              `weight ${formatNumber(item.weight, " kg")}`,
+            ];
+            lines.push(`- ${item.date} · ${stats.join(" · ")}`);
+            if (item.notes) lines.push(`  Notes: ${item.notes}`);
+          }
+          lines.push(
+            "",
+            "Please look for trends, account for sleep/recovery and how the sessions actually went, then suggest whether to keep, reduce, or progress my next key workout. Point out if the data is too limited to conclude anything.",
+          );
+          return lines.join("\n");
+        }
+
+        document.getElementById("make-coach-summary").addEventListener("click", async () => {
+          coachSummary.value = coachingSummary();
+          try {
+            await navigator.clipboard.writeText(coachSummary.value);
+            setStatus(coachStatus, "Copied the last 14 days to your clipboard. Paste it into our chat and review first if you like.", "success");
+          } catch {
+            coachSummary.focus();
+            coachSummary.select();
+            setStatus(coachStatus, "Summary ready below. Clipboard access is unavailable here; copy the selected text and paste it into our chat.", "");
+          }
+        });
+
+        function firstDescendant(parent, localName) {
+          return Array.from(parent.getElementsByTagName("*")).find(node => node.localName === localName) || null;
+        }
+
+        function childText(parent, localName) {
+          const node = firstDescendant(parent, localName);
+          return node?.textContent?.trim() || "";
+        }
+
+        function asFinite(value) {
+          const number = Number(value);
+          return Number.isFinite(number) ? number : null;
+        }
+
+        function mean(values) {
+          const valid = values.filter(value => Number.isFinite(value));
+          return valid.length ? valid.reduce((sum, value) => sum + value, 0) / valid.length : null;
+        }
+
+        function haversineMeters(a, b) {
+          const radians = value => value * Math.PI / 180;
+          const lat1 = radians(a.lat), lat2 = radians(b.lat);
+          const dLat = lat2 - lat1, dLon = radians(b.lon - a.lon);
+          const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+          return 6371000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+        }
+
+        function summarizeTrack(points, summary = {}) {
+          const timed = points.filter(point => point.time instanceof Date && !Number.isNaN(point.time.getTime()));
+          const start = summary.startTime || timed[0]?.time || null;
+          const end = timed[timed.length - 1]?.time || null;
+          const elapsedSeconds = start && end ? Math.max(0, (end - start) / 1000) : null;
+          let distance = summary.distanceMeters ?? null;
+          if (distance === null) {
+            const tcxDistances = points.map(point => point.distanceMeters).filter(Number.isFinite);
+            if (tcxDistances.length) distance = Math.max(...tcxDistances);
+            else {
+              let sum = 0;
+              for (let i = 1; i < points.length; i += 1) {
+                if (Number.isFinite(points[i - 1].lat) && Number.isFinite(points[i].lat)) sum += haversineMeters(points[i - 1], points[i]);
+              }
+              distance = sum || null;
+            }
+          }
+          let ascent = 0;
+          for (let i = 1; i < points.length; i += 1) {
+            if (Number.isFinite(points[i - 1].altitude) && Number.isFinite(points[i].altitude)) {
+              ascent += Math.max(0, points[i].altitude - points[i - 1].altitude);
+            }
+          }
+          return {
+            startTime: start,
+            durationSeconds: summary.durationSeconds || elapsedSeconds,
+            distanceMeters: distance,
+            avgHr: summary.avgHr ?? mean(points.map(point => point.hr)),
+            maxHr: summary.maxHr ?? (points.some(point => Number.isFinite(point.hr)) ? Math.max(...points.map(point => point.hr).filter(Number.isFinite)) : null),
+            avgPower: summary.avgPower ?? mean(points.map(point => point.power)),
+            maxPower: summary.maxPower ?? (points.some(point => Number.isFinite(point.power)) ? Math.max(...points.map(point => point.power).filter(Number.isFinite)) : null),
+            cadence: summary.cadence ?? mean(points.map(point => point.cadence)),
+            elevation: summary.elevation ?? (ascent || null),
+          };
+        }
+
+        function parseXmlWorkout(text, extension) {
+          const xml = new DOMParser().parseFromString(text, "application/xml");
+          if (xml.querySelector("parsererror")) throw new Error("The XML file could not be read.");
+          const nodes = Array.from(xml.getElementsByTagName("*"));
+          const points = [];
+          let summary = {};
+
+          if (extension === "tcx") {
+            const trackpoints = nodes.filter(node => node.localName === "Trackpoint");
+            for (const node of trackpoints) {
+              const timeText = childText(node, "Time");
+              const heartNode = firstDescendant(node, "HeartRateBpm");
+              const wattsNode = firstDescendant(node, "Watts");
+              points.push({
+                time: timeText ? new Date(timeText) : null,
+                distanceMeters: asFinite(childText(node, "DistanceMeters")),
+                altitude: asFinite(childText(node, "AltitudeMeters")),
+                hr: heartNode ? asFinite(childText(heartNode, "Value")) : null,
+                cadence: asFinite(childText(node, "Cadence")),
+                power: wattsNode ? asFinite(wattsNode.textContent) : null,
+              });
+            }
+            const laps = nodes.filter(node => node.localName === "Lap");
+            if (laps.length) {
+              const lapValues = laps.map(lap => {
+                const avgNode = firstDescendant(lap, "AverageHeartRateBpm");
+                const maxNode = firstDescendant(lap, "MaximumHeartRateBpm");
+                return {
+                  duration: asFinite(childText(lap, "TotalTimeSeconds")),
+                  distance: asFinite(childText(lap, "DistanceMeters")),
+                  avgHr: avgNode ? asFinite(childText(avgNode, "Value")) : null,
+                  maxHr: maxNode ? asFinite(childText(maxNode, "Value")) : null,
+                };
+              });
+              const totalLapTime = lapValues.reduce((total, lap) => total + (lap.duration || 0), 0);
+              const hrLaps = lapValues.filter(lap => Number.isFinite(lap.avgHr));
+              const maxValues = lapValues.map(lap => lap.maxHr).filter(Number.isFinite);
+              summary = {
+                durationSeconds: totalLapTime || null,
+                distanceMeters: lapValues.some(lap => Number.isFinite(lap.distance))
+                  ? lapValues.reduce((total, lap) => total + (lap.distance || 0), 0)
+                  : null,
+                avgHr: hrLaps.length
+                  ? hrLaps.reduce((total, lap) => total + lap.avgHr * (lap.duration || 1), 0) /
+                    hrLaps.reduce((total, lap) => total + (lap.duration || 1), 0)
+                  : null,
+                maxHr: maxValues.length ? Math.max(...maxValues) : null,
+              };
+            }
+          } else {
+            const trackpoints = nodes.filter(node => node.localName === "trkpt");
+            for (const node of trackpoints) {
+              const extensions = firstDescendant(node, "extensions") || node;
+              points.push({
+                time: childText(node, "time") ? new Date(childText(node, "time")) : null,
+                lat: asFinite(node.getAttribute("lat")),
+                lon: asFinite(node.getAttribute("lon")),
+                altitude: asFinite(childText(node, "ele")),
+                hr: asFinite(childText(extensions, "hr")),
+                cadence: asFinite(childText(extensions, "cad")),
+                power: asFinite(childText(extensions, "power")) ?? asFinite(childText(extensions, "Watts")),
+              });
+            }
+          }
+          if (!points.length) throw new Error("No track points were found in this file.");
+          return summarizeTrack(points, summary);
+        }
+
+        function parseFitWorkout(buffer) {
+          const bytes = new Uint8Array(buffer);
+          const view = new DataView(buffer);
+          const headerSize = bytes[0];
+          if (bytes.length < 12 || (headerSize !== 12 && headerSize !== 14) ||
+              String.fromCharCode(...bytes.slice(8, 12)) !== ".FIT") {
+            throw new Error("This does not look like a supported FIT activity file.");
+          }
+          const dataEnd = headerSize + view.getUint32(4, true);
+          if (dataEnd > bytes.length) throw new Error("The FIT file appears truncated.");
+          const definitions = new Map();
+          const records = [];
+          let session = {};
+          let lastTimestamp = null;
+          let offset = headerSize;
+          const fitEpoch = Date.UTC(1989, 11, 31);
+
+          function readNumeric(start, size, baseType, bigEndian) {
+            const type = baseType & 0x1f;
+            if (size === 0 || start + size > dataEnd) return null;
+            const little = !bigEndian;
+            let value = null;
+            try {
+              if (type === 0 || type === 2 || type === 10 || type === 13) value = bytes[start];
+              else if (type === 1) value = view.getInt8(start);
+              else if (type === 3) value = view.getInt16(start, little);
+              else if (type === 4 || type === 11) value = view.getUint16(start, little);
+              else if (type === 5) value = view.getInt32(start, little);
+              else if (type === 6 || type === 12) value = view.getUint32(start, little);
+              else if (type === 8) value = view.getFloat32(start, little);
+            } catch {
+              return null;
+            }
+            if (!Number.isFinite(value)) return null;
+            if ((type === 0 || type === 2) && value === 0xff) return null;
+            if ((type === 4 || type === 11) && value === 0xffff) return null;
+            if ((type === 6 || type === 12) && value === 0xffffffff) return null;
+            if (type === 12 && value === 0) return null;
+            return value;
+          }
+
+          function asFitTime(seconds) {
+            return Number.isFinite(seconds) ? new Date(fitEpoch + seconds * 1000) : null;
+          }
+
+          while (offset < dataEnd) {
+            const header = bytes[offset++];
+            const compressed = (header & 0x80) !== 0;
+            const local = compressed ? ((header >> 5) & 0x03) : (header & 0x0f);
+            if (!compressed && (header & 0x40)) {
+              const developerData = (header & 0x20) !== 0;
+              offset += 1;
+              const architecture = bytes[offset++];
+              const bigEndian = architecture === 1;
+              const global = bigEndian ? view.getUint16(offset) : view.getUint16(offset, true);
+              offset += 2;
+              const fieldCount = bytes[offset++];
+              const fields = [];
+              for (let i = 0; i < fieldCount; i += 1) {
+                fields.push({ number: bytes[offset], size: bytes[offset + 1], base: bytes[offset + 2] });
+                offset += 3;
+              }
+              const developerFields = [];
+              if (developerData) {
+                const count = bytes[offset++];
+                for (let i = 0; i < count; i += 1) {
+                  developerFields.push({ size: bytes[offset + 1] });
+                  offset += 3;
+                }
+              }
+              definitions.set(local, { global, fields, developerFields, bigEndian });
+              continue;
+            }
+
+            const definition = definitions.get(local);
+            if (!definition) throw new Error("The FIT file has a data record without a definition.");
+            const message = {};
+            for (const field of definition.fields) {
+              const value = readNumeric(offset, field.size, field.base, definition.bigEndian);
+              message[field.number] = value;
+              offset += field.size;
+            }
+            for (const field of definition.developerFields) offset += field.size;
+
+            if (compressed && lastTimestamp !== null) {
+              const lowBits = header & 0x1f;
+              message[253] = (lastTimestamp & ~0x1f) + lowBits;
+              if (message[253] < lastTimestamp) message[253] += 0x20;
+            }
+            if (Number.isFinite(message[253])) lastTimestamp = message[253];
+
+            if (definition.global === 20) {
+              const altitude = Number.isFinite(message[2]) ? message[2] / 5 - 500 : null;
+              records.push({
+                time: asFitTime(message[253]),
+                hr: message[3] ?? null,
+                cadence: message[4] ?? null,
+                distanceMeters: Number.isFinite(message[5]) ? message[5] / 100 : null,
+                altitude,
+                power: message[7] ?? null,
+              });
+            } else if (definition.global === 18) {
+              session = {
+                startTime: asFitTime(message[2]),
+                durationSeconds: Number.isFinite(message[8]) ? message[8] / 1000 :
+                  (Number.isFinite(message[7]) ? message[7] / 1000 : null),
+                distanceMeters: Number.isFinite(message[9]) ? message[9] / 100 : null,
+                avgHr: message[15] ?? null,
+                maxHr: message[16] ?? null,
+                cadence: message[17] ?? null,
+                avgPower: message[20] ?? null,
+                maxPower: message[21] ?? null,
+                elevation: message[22] ?? null,
+              };
+            }
+          }
+
+          if (!records.length && !session.durationSeconds) throw new Error("No cycling records or session summary were found in this FIT file.");
+          if (!records.length) return session;
+          return summarizeTrack(records, session);
+        }
+
+        function fillFromWorkout(result, fileName) {
+          if (result.startTime instanceof Date && !Number.isNaN(result.startTime.getTime())) {
+            const d = result.startTime;
+            fields.date.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+            fields.week.value = weekForDate(fields.date.value);
+            fields.day.value = weekdayForDate(fields.date.value);
+          }
+          if (Number.isFinite(result.durationSeconds)) fields.duration.value = String(Math.max(1, Math.round(result.durationSeconds / 60)));
+          if (Number.isFinite(result.distanceMeters)) fields.distance.value = (result.distanceMeters / 1000).toFixed(1);
+          if (Number.isFinite(result.avgHr)) fields.avgHr.value = String(Math.round(result.avgHr));
+          if (Number.isFinite(result.maxHr)) fields.maxHr.value = String(Math.round(result.maxHr));
+          if (Number.isFinite(result.avgPower)) fields.avgPower.value = String(Math.round(result.avgPower));
+          if (Number.isFinite(result.maxPower)) fields.maxPower.value = String(Math.round(result.maxPower));
+          if (Number.isFinite(result.cadence)) fields.cadence.value = String(Math.round(result.cadence));
+          if (Number.isFinite(result.elevation)) fields.elevation.value = String(Math.round(result.elevation));
+          importedSourceFile = fileName;
+          setManualMetricMode(true, result);
+        }
+
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files?.[0];
+          if (!file) return;
+          importedSourceFile = null;
+          setManualMetricMode(false);
+          setStatus(importStatus, "Reading file locally…");
+          try {
+            const extension = file.name.split(".").pop().toLowerCase();
+            let result;
+            if (extension === "fit") {
+              result = parseFitWorkout(await file.arrayBuffer());
+            } else if (extension === "tcx" || extension === "gpx") {
+              result = parseXmlWorkout(await file.text(), extension);
+            } else {
+              throw new Error("Choose a .FIT, .TCX, or .GPX workout file.");
+            }
+            for (const field of [fields.duration, fields.distance, fields.avgHr, fields.maxHr, fields.avgPower, fields.maxPower, fields.cadence, fields.elevation]) {
+              field.value = "";
+            }
+            fillFromWorkout(result, file.name);
+            setStatus(importStatus, `Imported ${file.name}. Review the values, add RPE/notes, then save.`, "success");
+          } catch (error) {
+            fileInput.value = "";
+            importedSourceFile = null;
+            setManualMetricMode(false);
+            setStatus(importStatus, `Could not import this file: ${error.message}`, "error");
+          }
+        });
+
+        renderRecovery();
+      })();
+    </script>
+    <script>
+      (() => {
+        const style = document.createElement("style");
+        style.id = "neo-brutalist-final";
+        style.textContent = `
+          body { background: #fff7e8 !important; color: #111 !important; }
+          .topbar { background: #111 !important; border-bottom: 3px solid #111 !important; }
+          .nav a { border: 2px solid transparent !important; border-radius: 0 !important; text-transform: uppercase; }
+          .hero { background: #111 !important; border: 3px solid #111 !important; border-radius: 0 !important; box-shadow: 10px 10px 0 #ff6b58 !important; }
+          .hero::after { display: none !important; }
+          .stat, .panel, .zone, .phase, .week, .lift-card, .skill, .tracker-card, .log-wrap, .callout, .day, .week-carousel-nav, .trend-card, .power-hr-card, .import-box { border: 3px solid #111 !important; border-radius: 0 !important; box-shadow: 5px 5px 0 #111 !important; }
+          .stat:nth-child(2), .stat:nth-child(4), .callout, .week-top, .tag { background: #ffdc58 !important; }
+          .day.key, .day.long, .week.recovery .week-top, .week.test .week-top, .week-foot { background: #55d6be !important; }
+          .week { border: 3px solid #111 !important; box-shadow: 8px 8px 0 #111 !important; }
+          .week-carousel-nav { background: #fff !important; border-radius: 0 !important; }
+          .week-top { border-bottom: 3px solid #111 !important; }
+          .tag { border: 2px solid #111 !important; border-radius: 0 !important; box-shadow: 3px 3px 0 #111 !important; }
+          .button, .week-carousel-position { border: 2px solid #111 !important; border-radius: 0 !important; background: #fff !important; color: #111 !important; box-shadow: 4px 4px 0 #111 !important; text-transform: uppercase; font-weight: 900; }
+          .button-primary { background: #111 !important; color: #fff !important; }
+          .session { border-bottom: 2px solid #111 !important; }
+          .session:nth-child(3) { background: rgb(255 220 88 / 32%) !important; }
+          .week-foot { border-top: 3px solid #111 !important; color: #111 !important; }
+          .field input, .field select, .field textarea, .coach-output { border: 2px solid #111 !important; border-radius: 0 !important; box-shadow: 3px 3px 0 #111 !important; }
+        `;
+        document.head.append(style);
+      })();
+    </script>
+  </body>
+</html>
