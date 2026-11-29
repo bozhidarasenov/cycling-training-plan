@@ -331,7 +331,7 @@
       }
       .training-zones table {
         width: 100%;
-        min-width: 860px;
+        min-width: 1180px;
         border-collapse: collapse;
       }
       .training-zones th,
@@ -704,7 +704,7 @@
           <div>
             <p class="section-kicker" id="ftp-zone-reference">Joe Friel 10-zone table</p>
             <h2 id="zones-title">Power & heart-rate zones</h2>
-            <p class="section-intro">Enter MHR, FTHR, and FTP. MHR, FTHR, and power remain separate reference systems and are calculated independently.</p>
+            <p class="section-intro">Exact Joe Friel intensity structure with MHR, FTHR, FTP, RPE, time to exhaustion, lactate/LT reference, and workout type. Enter MHR, FTHR, and FTP below.</p>
           </div>
         </div>
         <div class="zone-input-grid">
@@ -724,7 +724,21 @@
         <div class="training-zones" role="region" aria-label="Dynamic Joe Friel training intensity table" tabindex="0">
           <table>
             <thead>
-              <tr><th>Zone</th><th>Training focus</th><th>Rating</th><th>% MHR</th><th>% FTHR</th><th>% FTP</th><th>Power</th><th>MHR range</th><th>FTHR range</th></tr>
+              <tr>
+                <th>Zone</th>
+                <th>Training triad</th>
+                <th>RPE</th>
+                <th>Description</th>
+                <th>Time to exhaustion</th>
+                <th>% MHR</th>
+                <th>% FTHR</th>
+                <th>% FTP</th>
+                <th>Power</th>
+                <th>Lactate LT</th>
+                <th>MHR range</th>
+                <th>FTHR range</th>
+                <th>Workout type</th>
+              </tr>
             </thead>
             <tbody id="training-zone-rows"></tbody>
           </table>
@@ -1374,6 +1388,9 @@
           const powerRange = (lowerPercent, upperPercent, upperExclusive = false) => {
             if (!Number.isFinite(ftp) || ftp < 50 || ftp > 600) return "Enter FTP";
             if (upperPercent === null) return "Max power";
+            if (lowerPercent === null) {
+              return `<${Math.ceil(ftp * upperPercent / 100)} W`;
+            }
             const lower = lowerPercent === null
               ? 1
               : (upperExclusive ? Math.ceil(ftp * lowerPercent / 100) : Math.floor(ftp * lowerPercent / 100) + 1);
@@ -1400,16 +1417,16 @@
           };
 
           const zoneRows = [
-            ["1", "Aerobic endurance I", "Really easy", "<72%", "<82%", "<55%", powerRange(null, 55, true), mhrRange(null, 72), fthrRange(null, 82)],
-            ["2", "Aerobic endurance II", "Very easy", "73–82%", "82–89%", "56–75%", powerRange(56, 75), mhrRange(73, 82), fthrRange(82, 89)],
-            ["3", "Stamina I", "Easy", "83–87%", "87–93%", "76–90%", powerRange(76, 90), mhrRange(83, 87), fthrRange(87, 93)],
-            ["4", "Stamina I", "Somewhat hard", "88–92%", "94–99%", "91–105%", powerRange(91, 105), mhrRange(88, 92), fthrRange(94, 99)],
-            ["5", "Stamina I / II", "Hard", "92–100%", "100–102%", "106–120%", powerRange(106, 120), mhrRange(92, 100), fthrRange(100, 102)],
-            ["6", "Stamina II", "Hard", "88–92%", "94–99%", "91–105%", powerRange(91, 105), mhrRange(88, 92), fthrRange(94, 99)],
-            ["7", "Stamina II", "Hard", "88–92%", "94–99%", "91–105%", powerRange(91, 105), mhrRange(88, 92), fthrRange(94, 99)],
-            ["8", "Lactate threshold", "Really hard", "92–100%", "100–102%", "106–120%", powerRange(106, 120), mhrRange(92, 100), fthrRange(100, 102)],
-            ["9", "Aerobic capacity", "Really, really hard", ">100%", ">102%", ">120%", powerRange(106, 120), mhrAboveThreshold(), fthrRange(null, null)],
-            ["10", "Sprint power", "Max effort", "Max MHR", "Not applicable", "Max power", "Max power", `${mhr || "Enter MHR"}${Number.isFinite(mhr) ? " bpm" : ""}`, "Not applicable"],
+            ["1", "Aerobic Endurance 1", "1", "Really easy", "Many hours", "<72%", "<82%", "<55%", powerRange(null, 55, true), "Less than LT1", mhrRange(null, 72), fthrRange(null, 82), "Very easy recovery ride (LIT)"],
+            ["2", "Aerobic Endurance 2", "2", "Very easy", "5–8 hours", "73–82%", "78–86%", "56–75%", powerRange(56, 75), "LT1", mhrRange(73, 82), fthrRange(78, 86), "Long easy ride (LIT)"],
+            ["3", "Stamina 1", "3", "Easy", "3–5 hours", "83–87%", "87–93%", "76–90%", powerRange(76, 90), "LT1–LT2", mhrRange(83, 87), fthrRange(87, 93), "Steady ride or very long intervals (HIT)"],
+            ["4", "Stamina 1", "4", "Somewhat hard", "2–3 hours", "88–92%", "94–99%", "91–105%", powerRange(91, 105), "LT2", mhrRange(88, 92), fthrRange(94, 99), "Steady ride or long intervals (HIT)"],
+            ["5", "Stamina 1 / 2", "5", "Hard", "1–2 hours", "92–100%", "100–102%", "106–120%", powerRange(106, 120), "LT2 +10", mhrRange(92, 100), fthrRange(100, 102), "Long intervals, short recoveries (HIT)"],
+            ["6", "Stamina 2", "6", "Hard", "1–2 hours", "88–92%", "94–99%", "91–105%", powerRange(91, 105), "LT2", mhrRange(88, 92), fthrRange(94, 99), "Steady ride or long intervals (HIT)"],
+            ["7", "Stamina 2", "7", "Really hard", "Less than 30 minutes", "92–100%", "100–102%", "91–105%", powerRange(91, 105), "LT2", mhrRange(92, 100), fthrRange(100, 102), "Short intervals, long recoveries (HIT)"],
+            ["8", "Lactate Threshold", "8", "Really hard", "Less than 30 minutes", "92–100%", "100–102%", "106–120%", powerRange(106, 120), "LT2", mhrRange(92, 100), fthrRange(100, 102), "Short intervals, long recoveries (HIT)"],
+            ["9", "Aerobic Capacity 2", "9", "Really, really hard", "Less than 6 minutes", "More than 100%", "More than 102%", "More than 120%", powerRange(106, 120), "MHR", mhrAboveThreshold(), fthrRange(null, null), "Short intervals, very long recoveries (HIIT)"],
+            ["10", "Sprint Power", "10", "Max effort", "Less than 30 seconds", "Max MHR", "Not applicable", "Max power", "Max power", "Not applicable", `${mhr || "Enter MHR"}${Number.isFinite(mhr) ? " bpm" : ""}`, "Not applicable", "Sprints, very long recoveries"],
           ];
 
           rows.replaceChildren();
