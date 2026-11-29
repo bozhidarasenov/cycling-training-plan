@@ -311,6 +311,57 @@
         gap: 12px;
       }
 
+      .zone-input-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 12px 0;
+      }
+      .zone-input-grid .field {
+        border: 3px solid #111;
+        background: #fff;
+        box-shadow: 4px 4px 0 #111;
+        padding: 12px;
+      }
+      .training-zones {
+        overflow-x: auto;
+        border: 3px solid #111;
+        background: #fff;
+        box-shadow: 6px 6px 0 #111;
+      }
+      .training-zones table {
+        width: 100%;
+        min-width: 860px;
+        border-collapse: collapse;
+      }
+      .training-zones th,
+      .training-zones td {
+        border: 2px solid #111;
+        padding: 9px 8px;
+        text-align: left;
+        vertical-align: middle;
+      }
+      .training-zones th {
+        background: #111;
+        color: #fff;
+        font-family: ui-monospace, monospace;
+        font-size: .68rem;
+        text-transform: uppercase;
+      }
+      .training-zones td {
+        font-size: .76rem;
+      }
+      .training-zones tr:nth-child(even) td {
+        background: #fff7e8;
+      }
+      .training-zones .zone-number {
+        width: 60px;
+        text-align: center;
+        background: #ffdc58 !important;
+        font-size: 1.05rem;
+        font-weight: 950;
+      }
+
       .zone { position: relative; overflow: hidden; padding: 16px; }
       .zone::before { position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--blue); content: ""; }
       .zone.recovery::before { background: #8a9b8e; }
@@ -538,6 +589,7 @@
         .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .phase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .zone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .zone-input-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         .two-col { grid-template-columns: 1fr; }
         .tracker-layout { grid-template-columns: 1fr; }
@@ -556,6 +608,7 @@
         .week-carousel-nav { border-radius: 16px; }
         .week-carousel-position { min-width: 100px; }
         .zone-grid { grid-template-columns: 1fr 1fr; }
+        .zone-input-grid { grid-template-columns: 1fr; }
         .phase-grid { grid-template-columns: 1fr 1fr; }
         .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .day { min-height: 75px; }
@@ -580,14 +633,14 @@
         a { text-decoration: none; }
       }
     </style>
-    <link rel="stylesheet" href="./cycling-neobrutalist-v2.css">
+    <link rel="stylesheet" href="/cycling-neobrutalist-v2.css">
   </head>
   <body class="full-page">
     <header class="topbar">
       <div class="shell topbar-inner">
         <span class="brand">Riding stronger · Winter plan</span>
         <nav class="nav" aria-label="Plan sections">
-          <a href="./index.html">← Current week</a>
+          <a href="/cycling-training-plan.html">← Current week</a>
           <a href="#overview">Overview</a>
           <a href="#zones">Zones</a>
           <a href="#plan-weeks">Current week</a>
@@ -649,22 +702,36 @@
       <section class="section" id="zones" aria-labelledby="zones-title">
         <div class="section-head">
           <div>
-            <p class="section-kicker" id="ftp-zone-reference">Working reference · FTP 205 W</p>
-            <h2 id="zones-title">Power zones & heart rate</h2>
-            <p class="section-intro">Watt ranges update from the FTP reference in the workout log. Use power for intervals and conversation/RPE for easy rides.</p>
+            <p class="section-kicker" id="ftp-zone-reference">Joe Friel 10-zone table</p>
+            <h2 id="zones-title">Power & heart-rate zones</h2>
+            <p class="section-intro">Enter MHR, FTHR, and FTP. MHR, FTHR, and power remain separate reference systems and are calculated independently.</p>
           </div>
         </div>
-        <div class="zone-grid">
-          <article class="zone recovery"><h3>Recovery</h3><span class="watts" data-zone-watts="recovery">&lt;113 W</span><p>Below 55% FTP · very easy, warm-up, or recovery.</p></article>
-          <article class="zone endurance"><h3>Endurance / Z2</h3><span class="watts" data-zone-watts="endurance">113–153 W</span><p>55–75% FTP · conversational. Keep easy rides easy.</p></article>
-          <article class="zone tempo"><h3>Tempo</h3><span class="watts" data-zone-watts="tempo">154–184 W</span><p>&gt;75–90% FTP · purposeful and controlled.</p></article>
-          <article class="zone tempo"><h3>Sweet spot</h3><span class="watts" data-zone-watts="sweet-spot">181–192 W</span><p>88–94% FTP · strong, repeatable effort.</p></article>
-          <article class="zone threshold"><h3>Threshold</h3><span class="watts" data-zone-watts="threshold">185–215 W</span><p>&gt;90–105% FTP · hard, steady intervals. Start at the low end.</p></article>
-          <article class="zone vo2"><h3>VO₂ intervals</h3><span class="watts" data-zone-watts="vo2">216–246 W</span><p>&gt;105–120% FTP · HR lags; follow power and perceived effort.</p></article>
+        <div class="zone-input-grid">
+          <div class="field">
+            <label for="zone-mhr">Maximum HR · MHR bpm</label>
+            <input id="zone-mhr" type="number" min="120" max="230" step="1" inputmode="numeric" placeholder="Enter MHR">
+          </div>
+          <div class="field">
+            <label for="zone-fthr">Functional threshold HR · FTHR bpm</label>
+            <input id="zone-fthr" type="number" min="80" max="210" step="1" inputmode="numeric" placeholder="Enter FTHR">
+          </div>
+          <div class="field">
+            <label for="zone-ftp">Functional threshold power · FTP W</label>
+            <input id="zone-ftp" type="number" min="50" max="600" step="1" inputmode="numeric" value="205">
+          </div>
+        </div>
+        <div class="training-zones" role="region" aria-label="Dynamic Joe Friel training intensity table" tabindex="0">
+          <table>
+            <thead>
+              <tr><th>Zone</th><th>Training focus</th><th>Rating</th><th>% MHR</th><th>% FTHR</th><th>% FTP</th><th>Power</th><th>MHR range</th><th>FTHR range</th></tr>
+            </thead>
+            <tbody id="training-zone-rows"></tbody>
+          </table>
         </div>
         <div class="panel" style="margin-top:12px">
-          <h3>HR is a trend, not a hard cap</h3>
-          <p class="section-intro">A ramp test estimates FTP; it does not set LTHR or personal HR zones. Don’t use the unverified 186 bpm max-HR estimate. Record H10 HR with power and compare similar steady rides in similar conditions; use the talk test for easy days. Heat, hydration, fatigue, and indoor cooling all affect HR. The watt ranges update from the FTP reference entered in the workout log.</p>
+          <h3>Reference values, not rigid limits</h3>
+          <p class="section-intro">MHR ranges are useful field estimates but require a safe, valid protocol. FTHR is the heart rate sustained for approximately one hour; an FTP ramp test alone does not determine it. Heat, fatigue, cooling, and terrain change HR. Treat calculated bands as starting targets and verify them in steady training.</p>
         </div>
       </section>
 
@@ -1171,6 +1238,8 @@
         const storageKey = "cyclingPlan.workouts.v1";
         const recoveryStorageKey = "cyclingPlan.recovery.v1";
         const ftpStorageKey = "cyclingPlan.ftp.v1";
+        const mhrStorageKey = "cyclingPlan.mhr.v1";
+        const fthrStorageKey = "cyclingPlan.fthr.v1";
         const form = document.getElementById("workout-form");
         const recoveryForm = document.getElementById("recovery-form");
         const fileInput = document.getElementById("workout-file");
@@ -1182,6 +1251,9 @@
         const coachSummary = document.getElementById("coach-summary");
         const coachStatus = document.getElementById("coach-status");
         const ftpInput = document.getElementById("coach-ftp");
+        const zoneMhrInput = document.getElementById("zone-mhr");
+        const zoneFthrInput = document.getElementById("zone-fthr");
+        const zoneFtpInput = document.getElementById("zone-ftp");
         const chartContainer = document.getElementById("recovery-charts");
         const powerHrChart = document.getElementById("power-hr-chart");
         const trendHrvType = document.getElementById("trend-hrv-type");
@@ -1241,6 +1313,9 @@
         recoveryFields.week.value = fields.week.value;
         try {
           ftpInput.value = localStorage.getItem(ftpStorageKey) || "205";
+          zoneFtpInput.value = localStorage.getItem(ftpStorageKey) || "205";
+          zoneMhrInput.value = localStorage.getItem(mhrStorageKey) || "";
+          zoneFthrInput.value = localStorage.getItem(fthrStorageKey) || "";
         } catch (error) {
           setStatus(coachStatus, `Could not read the saved FTP reference: ${error.message}`, "error");
         }
@@ -1281,33 +1356,66 @@
         }
 
         function updatePowerZones() {
-          const ftp = ftpInput.valueAsNumber;
+          const ftp = Number.isFinite(zoneFtpInput.valueAsNumber)
+            ? zoneFtpInput.valueAsNumber
+            : ftpInput.valueAsNumber;
+          const mhr = zoneMhrInput.valueAsNumber;
+          const fthr = zoneFthrInput.valueAsNumber;
           const zoneReference = document.getElementById("ftp-zone-reference");
-          const zones = {
-            recovery: { upper: 55 },
-            endurance: { lower: 55, upper: 75, lowerInclusive: true },
-            tempo: { lower: 75, upper: 90 },
-            "sweet-spot": { lower: 88, upper: 94, lowerInclusive: true },
-            threshold: { lower: 90, upper: 105 },
-            vo2: { lower: 105, upper: 120 },
-          };
-          if (!Number.isFinite(ftp) || ftp < 50 || ftp > 600) {
-            zoneReference.textContent = "Enter a valid FTP";
-            for (const element of document.querySelectorAll("[data-zone-watts]")) element.textContent = "Enter FTP";
-            return;
+          const rows = document.getElementById("training-zone-rows");
+
+          if (Number.isFinite(ftp) && ftp >= 50 && ftp <= 600) {
+            ftpInput.value = String(ftp);
+            zoneReference.textContent = `Working reference · MHR ${Number.isFinite(mhr) ? mhr : "—"} · FTHR ${Number.isFinite(fthr) ? fthr : "—"} · FTP ${ftp} W`;
+          } else {
+            zoneReference.textContent = "Enter MHR, FTHR, and FTP";
           }
-          zoneReference.textContent = `Working reference · FTP ${ftp} W`;
-          for (const element of document.querySelectorAll("[data-zone-watts]")) {
-            const zone = zones[element.dataset.zoneWatts];
-            if (!zone) continue;
-            if (zone.lower === undefined) {
-              element.textContent = `<${Math.ceil(ftp * zone.upper / 100)} W`;
-              continue;
+
+          const powerRange = (lowerPercent, upperPercent, upperExclusive = false) => {
+            if (!Number.isFinite(ftp) || ftp < 50 || ftp > 600) return "Enter FTP";
+            if (upperPercent === null) return "Max power";
+            const lower = lowerPercent === null
+              ? 1
+              : (upperExclusive ? Math.ceil(ftp * lowerPercent / 100) : Math.floor(ftp * lowerPercent / 100) + 1);
+            const upper = Math.floor(ftp * upperPercent / 100);
+            return `${lower}–${upper} W`;
+          };
+          const mhrRange = (lowerPercent, upperPercent) => {
+            if (!Number.isFinite(mhr) || mhr < 120 || mhr > 230) return "Enter MHR";
+            if (upperPercent === null) return "Max MHR";
+            if (lowerPercent === null) return `≤${Math.floor(mhr * upperPercent / 100)} bpm`;
+            return `${Math.ceil(mhr * lowerPercent / 100)}–${Math.floor(mhr * upperPercent / 100)} bpm`;
+          };
+          const fthrRange = (lowerPercent, upperPercent) => {
+            if (!Number.isFinite(fthr) || fthr < 80 || fthr > 210) return "Enter FTHR";
+            if (upperPercent === null) return `>${Math.floor(fthr * 102 / 100)} bpm`;
+            if (lowerPercent === null) return `≤${Math.floor(fthr * upperPercent / 100)} bpm`;
+            return `${Math.ceil(fthr * lowerPercent / 100)}–${Math.floor(fthr * upperPercent / 100)} bpm`;
+          };
+
+          const zoneRows = [
+            ["1", "Aerobic endurance I", "Really easy", "<72%", "<82%", "<55%", powerRange(null, 55, true), mhrRange(null, 72), fthrRange(null, 82)],
+            ["2", "Aerobic endurance II", "Very easy", "73–82%", "82–89%", "56–75%", powerRange(56, 75), mhrRange(73, 82), fthrRange(82, 89)],
+            ["3", "Stamina I", "Easy", "83–87%", "87–93%", "76–90%", powerRange(76, 90), mhrRange(83, 87), fthrRange(87, 93)],
+            ["4", "Stamina I", "Somewhat hard", "88–92%", "94–99%", "91–105%", powerRange(91, 105), mhrRange(88, 92), fthrRange(94, 99)],
+            ["5", "Stamina I / II", "Hard", "92–100%", "100–102%", "106–120%", powerRange(106, 120), mhrRange(92, 100), fthrRange(100, 102)],
+            ["6", "Stamina II", "Hard", "88–92%", "94–99%", "91–105%", powerRange(91, 105), mhrRange(88, 92), fthrRange(94, 99)],
+            ["7", "Stamina II", "Hard", "88–92%", "94–99%", "91–105%", powerRange(91, 105), mhrRange(88, 92), fthrRange(94, 99)],
+            ["8", "Lactate threshold", "Really hard", "92–100%", "100–102%", "106–120%", powerRange(106, 120), mhrRange(92, 100), fthrRange(100, 102)],
+            ["9", "Aerobic capacity", "Really, really hard", ">100%", ">102%", ">120%", powerRange(106, 120), mhrRange(101, 120), fthrRange(null, null)],
+            ["10", "Sprint power", "Max effort", "Max MHR", "Not applicable", "Max power", "Max power", "Max MHR", "Not applicable"],
+          ];
+
+          rows.replaceChildren();
+          for (const row of zoneRows) {
+            const tr = document.createElement("tr");
+            for (let index = 0; index < row.length; index += 1) {
+              const td = document.createElement("td");
+              td.textContent = row[index];
+              if (index === 0) td.className = "zone-number";
+              tr.append(td);
             }
-            const lowerWatts = zone.lowerInclusive
-              ? Math.ceil(ftp * zone.lower / 100)
-              : Math.floor(ftp * zone.lower / 100) + 1;
-            element.textContent = `${lowerWatts}–${Math.floor(ftp * zone.upper / 100)} W`;
+            rows.append(tr);
           }
         }
         updatePowerZones();
@@ -2096,7 +2204,13 @@
             localStorage.removeItem(storageKey);
             localStorage.removeItem(recoveryStorageKey);
             localStorage.removeItem(ftpStorageKey);
+            localStorage.removeItem(mhrStorageKey);
+            localStorage.removeItem(fthrStorageKey);
             ftpInput.value = "205";
+            zoneFtpInput.value = "205";
+            zoneMhrInput.value = "";
+            zoneFthrInput.value = "";
+            updatePowerZones();
             setStatus(saveStatus, "All saved training data cleared.", "success");
             setStatus(recoveryStatus, "");
             renderRecovery();
@@ -2109,12 +2223,46 @@
 
         ftpInput.addEventListener("change", () => {
           if (!ftpInput.reportValidity()) return;
+          zoneFtpInput.value = ftpInput.value;
           updatePowerZones();
           try {
             localStorage.setItem(ftpStorageKey, ftpInput.value);
             setStatus(coachStatus, "FTP reference saved locally; it will be included in the coaching check-in.", "success");
           } catch (error) {
             setStatus(coachStatus, `Could not save FTP reference locally: ${error.message}`, "error");
+          }
+        });
+
+        zoneFtpInput.addEventListener("change", () => {
+          if (!zoneFtpInput.reportValidity()) return;
+          ftpInput.value = zoneFtpInput.value;
+          updatePowerZones();
+          try {
+            localStorage.setItem(ftpStorageKey, zoneFtpInput.value);
+          } catch (error) {
+            setStatus(coachStatus, `Could not save FTP reference locally: ${error.message}`, "error");
+          }
+        });
+
+        zoneMhrInput.addEventListener("change", () => {
+          if (!zoneMhrInput.reportValidity()) return;
+          updatePowerZones();
+          try {
+            if (zoneMhrInput.value) localStorage.setItem(mhrStorageKey, zoneMhrInput.value);
+            else localStorage.removeItem(mhrStorageKey);
+          } catch (error) {
+            setStatus(coachStatus, `Could not save MHR locally: ${error.message}`, "error");
+          }
+        });
+
+        zoneFthrInput.addEventListener("change", () => {
+          if (!zoneFthrInput.reportValidity()) return;
+          updatePowerZones();
+          try {
+            if (zoneFthrInput.value) localStorage.setItem(fthrStorageKey, zoneFthrInput.value);
+            else localStorage.removeItem(fthrStorageKey);
+          } catch (error) {
+            setStatus(coachStatus, `Could not save FTHR locally: ${error.message}`, "error");
           }
         });
 
@@ -2128,7 +2276,14 @@
         }
 
         document.getElementById("export-json").addEventListener("click", () => {
-          const data = { version: 1, ftp: Number(ftpInput.value), workouts, recovery: recoveryEntries };
+          const data = {
+            version: 1,
+            ftp: Number(ftpInput.value),
+            mhr: zoneMhrInput.value ? Number(zoneMhrInput.value) : null,
+            fthr: zoneFthrInput.value ? Number(zoneFthrInput.value) : null,
+            workouts,
+            recovery: recoveryEntries,
+          };
           downloadFile("cycling-training-data.json", JSON.stringify(data, null, 2), "application/json");
         });
 
