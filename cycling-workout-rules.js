@@ -9,6 +9,7 @@
     return Math.max(minimum, Math.min(maximum, value));
   }
 
+  /** Classifies a written workout as easy, moderate, or hard by session intent. */
   function classifySession(text) {
     const normalized = String(text || "").toLowerCase();
     if (/vo2|vo₂|threshold|sweet spot|interval|sprint|aerobic capacity|race-like/.test(normalized)) {
@@ -23,6 +24,7 @@
     return "easy";
   }
 
+  /** Maps the 18-week beginner plan into period and intensity phases. */
   function getPhase(weekNumber) {
     const week = Number(weekNumber);
     if (week >= 1 && week <= 3) return "Preparation / Base 1";
@@ -35,6 +37,7 @@
     return "Unscheduled";
   }
 
+  /** Maps the plan to strength-endurance/force/maintenance phases. */
   function getStrengthPhase(weekNumber) {
     const week = Number(weekNumber);
     if (week >= 1 && week <= 3) return "Anatomical adaptation";
@@ -44,6 +47,7 @@
     return "No strength phase";
   }
 
+  /** Counts workout-session intent for the Base pyramidal / Build polarized progression. */
   function getIntensityDistribution(sessionTexts) {
     const counts = { easy: 0, moderate: 0, hard: 0 };
     for (const text of sessionTexts || []) {
@@ -57,6 +61,7 @@
     return { counts, easyPercent, hardPercent, method };
   }
 
+  /** Converts recent sleep, fatigue, and soreness entries into a conservative volume gate. */
   function assessRecoveryRisk(recoveryEntries, referenceDate) {
     const entries = (recoveryEntries || [])
       .filter(entry => entry && entry.date)
@@ -103,6 +108,7 @@
     return { risk: "low", reasons: [...new Set(reasons)], multiplier: 1 };
   }
 
+  /** Combines deload/taper factors with the athlete's latest recovery risk. */
   function getVolumeMultiplier(weekNumber, recoveryRisk) {
     const week = Number(weekNumber);
     let multiplier = 1;
@@ -114,6 +120,7 @@
     return Math.round(multiplier * 100) / 100;
   }
 
+  /** Chooses session-specific warm-up guidance; it never replaces an event-specific protocol. */
   function getWarmUp(sessionText) {
     const text = String(sessionText || "").toLowerCase();
     if (/vo2|vo₂/.test(text)) return "15 min easy, then 3 × 1 min gradual builds";
@@ -124,6 +131,7 @@
     return "10 min easy spinning";
   }
 
+  /** Chooses a conservative cool-down based on the primary workout intensity. */
   function getCoolDown(sessionText) {
     const text = String(sessionText || "").toLowerCase();
     if (/vo2|vo₂/.test(text)) return "10–15 min easy spinning";
@@ -132,6 +140,7 @@
     return "5–10 min easy spinning";
   }
 
+  /** Converts an athlete-selected limiter into a concise training emphasis. */
   function getLimiterEmphasis(limiter) {
     const normalized = String(limiter || "").toLowerCase();
     if (!normalized || normalized === "none") {
