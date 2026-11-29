@@ -535,6 +535,31 @@
         justify-content: space-between;
         gap: 8px;
       }
+      .gym-under-bike {
+        grid-column: 2;
+        margin: 8px 0 2px;
+        border: 2px solid #111;
+        background: #55d6be;
+        padding: 8px 9px;
+        box-shadow: 3px 3px 0 #111;
+      }
+      .gym-under-bike .gym-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .gym-under-bike ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px 12px;
+        margin: 6px 0 0;
+        padding-left: 18px;
+      }
+      .gym-under-bike li {
+        font-size: .72rem;
+        line-height: 1.25;
+      }
       .gym-session .gym-title {
         display: flex;
         align-items: center;
@@ -701,6 +726,8 @@
         .log-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .bike-prescription { grid-template-columns: 1fr; }
         .gym-session ul { grid-template-columns: 1fr; }
+        .gym-under-bike { grid-column: 1 / -1; }
+        .gym-under-bike ul { grid-template-columns: 1fr; }
       }
 
       @media print {
@@ -2299,34 +2326,38 @@
             },
           ];
 
-          for (const gym of sessions) {
-            const session = document.createElement("div");
-            session.className = "session gym-session";
-            session.innerHTML = `
-              <span class="session-label">${gym.day}</span>
-              <div>
-                <div class="gym-title"><strong>${gym.title}</strong><small>${gym.timing}</small></div>
-                <ul>${gym.exercises.map(exercise => `<li>${exercise}</li>`).join("")}</ul>
-              </div>
-            `;
-            weekBody.append(session);
-          }
+          card.querySelectorAll(".gym-under-bike").forEach(block => block.remove());
 
-          const dayOrder = {
-            Monday: 1,
-            Tuesday: 2,
-            Wednesday: 3,
-            Thursday: 4,
-            Friday: 5,
-            Saturday: 6,
-            Sunday: 7,
-          };
-          const orderedSessions = [...weekBody.querySelectorAll(":scope > .session")].sort((a, b) => {
-            const aDay = a.querySelector(".session-label")?.textContent.trim() || "";
-            const bDay = b.querySelector(".session-label")?.textContent.trim() || "";
-            return (dayOrder[aDay] || 99) - (dayOrder[bDay] || 99);
-          });
-          weekBody.append(...orderedSessions);
+          for (const gym of sessions) {
+            if (gym.day === "Tuesday" || gym.day === "Wednesday") {
+              const bikeSession = [...weekBody.querySelectorAll(":scope > .session")].find(session =>
+                session.querySelector(".session-label")?.textContent.trim() === gym.day
+              );
+              if (!bikeSession) continue;
+              const gymBlock = document.createElement("div");
+              gymBlock.className = "gym-under-bike";
+              gymBlock.innerHTML = `
+                <div class="gym-title"><strong>Gym · ${gym.title}</strong><small>${gym.timing}</small></div>
+                <ul>${gym.exercises.map(exercise => `<li>${exercise}</li>`).join("")}</ul>
+              `;
+              bikeSession.append(gymBlock);
+            } else {
+              const session = document.createElement("div");
+              session.className = "session gym-session";
+              session.innerHTML = `
+                <span class="session-label">${gym.day}</span>
+                <div>
+                  <div class="gym-title"><strong>${gym.title}</strong><small>${gym.timing}</small></div>
+                  <ul>${gym.exercises.map(exercise => `<li>${exercise}</li>`).join("")}</ul>
+                </div>
+              `;
+              const saturdaySession = [...weekBody.querySelectorAll(":scope > .session")].find(candidate =>
+                candidate.querySelector(".session-label")?.textContent.trim() === "Saturday"
+              );
+              if (saturdaySession) weekBody.insertBefore(session, saturdaySession);
+              else weekBody.append(session);
+            }
+          }
         }
 
         function initializeWeekCarousel() {
