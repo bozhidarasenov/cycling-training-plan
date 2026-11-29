@@ -468,6 +468,33 @@
       .session details { margin-top: 5px; color: var(--muted); font-size: .75rem; }
       .session details summary { width: fit-content; color: var(--blue); cursor: pointer; font-weight: 750; }
       .session small { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
+      .training-target {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 7px;
+      }
+      .training-target span {
+        border: 2px solid #111;
+        background: #fff;
+        padding: 4px 6px;
+        color: #111;
+        box-shadow: 2px 2px 0 #111;
+        font-family: ui-monospace, monospace;
+        font-size: .68rem;
+        font-weight: 900;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+      .training-target .target-power {
+        background: #ffdc58;
+      }
+      .training-target .target-mhr {
+        background: #55d6be;
+      }
+      .training-target .target-fthr {
+        background: #ff6b58;
+      }
       .week-foot { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding: 9px 15px; color: var(--muted); font-size: .74rem; }
       .week-foot strong { color: var(--navy); }
 
@@ -1369,6 +1396,137 @@
             : "No metric summary was available in the file. Enter or review the fields below.";
         }
 
+        function appendWorkoutTargets() {
+          const ftp = Number.isFinite(zoneFtpInput.valueAsNumber)
+            ? zoneFtpInput.valueAsNumber
+            : ftpInput.valueAsNumber;
+          const mhr = zoneMhrInput.valueAsNumber;
+          const fthr = zoneFthrInput.valueAsNumber;
+
+          document.querySelectorAll(".week-body .session p").forEach(paragraph => {
+            paragraph.querySelector(".training-target")?.remove();
+            const text = paragraph.textContent || "";
+
+            let lowerPercent = null;
+            let upperPercent = null;
+            const rangeMatch = text.match(/(\d{2,3})[–-](\d{2,3})%\s*FTP/i);
+            const singleMatch = text.match(/(\d{2,3})%\s*FTP/i);
+            if (rangeMatch) {
+              lowerPercent = Number(rangeMatch[1]);
+              upperPercent = Number(rangeMatch[2]);
+            } else if (singleMatch) {
+              lowerPercent = Number(singleMatch[1]);
+              upperPercent = Number(singleMatch[1]);
+            } else if (/VO₂|VO2/i.test(text)) {
+              lowerPercent = 106;
+              upperPercent = 120;
+            } else if (/sweet spot/i.test(text)) {
+              lowerPercent = 88;
+              upperPercent = 94;
+            } else if (/threshold/i.test(text)) {
+              lowerPercent = 95;
+              upperPercent = 100;
+            } else if (/Z2|endurance|aerobic benchmark/i.test(text)) {
+              lowerPercent = 56;
+              upperPercent = 75;
+            } else if (/Z1|recovery|easy 30|easy 40|easy 45/i.test(text)) {
+              lowerPercent = null;
+              upperPercent = 55;
+            } else {
+              return;
+            }
+
+            const averagePercent = upperPercent === null
+              ? lowerPercent
+              : (lowerPercent + upperPercent) / 2;
+
+            let zone = "1";
+            if (/VO₂|VO2/i.test(text) || upperPercent > 120) zone = "9";
+            else if (/threshold/i.test(text)) zone = "5";
+            else if (/sweet spot/i.test(text)) zone = "4";
+            else if (lowerPercent === null) zone = "1";
+            else if (upperPercent <= 55) zone = "1";
+            else if (upperPercent <= 75) zone = "2";
+            else if (upperPercent <= 90) zone = "3";
+            else if (averagePercent < 106) zone = "4";
+            else if (averagePercent <= 120) zone = "5";
+            else zone = "9";
+
+            let powerText = "Enter FTP";
+            if (Number.isFinite(ftp) && ftp >= 50 && ftp <= 600) {
+              if (lowerPercent === null) {
+                powerText = `<${Math.ceil(ftp * upperPercent / 100)} W`;
+              } else {
+                const lower = Math.ceil(ftp * lowerPercent / 100);
+                const upper = Math.floor(ftp * upperPercent / 100);
+                  powerText = lowerPercent === upperPercent
+                    ? `${lower} W`
+                    : lower === upper
+                      ? `${upper} W`
+                      : `${lower}–${upper} W`;
+              }
+            }
+
+            const mhrBands = {
+              "1": [null, 72],
+              "2": [73, 82],
+              "3": [83, 87],
+              "4": [88, 92],
+              "5": [92, 100],
+              "9": [101, null],
+            };
+            const fthrBands = {
+              "1": [null, 82],
+              "2": [78, 86],
+              "3": [87, 93],
+              "4": [94, 99],
+              "5": [100, 102],
+              "9": [103, null],
+            };
+
+            let mhrText = "Enter MHR";
+            if (Number.isFinite(mhr)) {
+              if (zone === "9") {
+                const lower = Math.ceil(mhr * 92 / 100) + 1;
+                mhrText = `MHR ${lower}–${mhr} bpm`;
+              } else {
+              const [mhrLow, mhrHigh] = mhrBands[zone];
+              if (mhrHigh === null) mhrText = `MHR >${mhrLow - 1} bpm`;
+              else if (mhrLow === null) mhrText = `MHR ≤${Math.floor(mhr * mhrHigh / 100)} bpm`;
+              else mhrText = `MHR ${Math.ceil(mhr * mhrLow / 100)}–${Math.floor(mhr * mhrHigh / 100)} bpm`;
+              }
+            }
+
+            let fthrText = "Enter FTHR";
+            if (Number.isFinite(fthr)) {
+              if (zone === "9") {
+                fthrText = `FTHR >${Math.floor(fthr * 102 / 100)} bpm`;
+              } else {
+              const [fthrLow, fthrHigh] = fthrBands[zone];
+              if (fthrHigh === null) fthrText = `FTHR >${fthrLow - 1} bpm`;
+              else if (fthrLow === null) fthrText = `FTHR ≤${Math.floor(fthr * fthrHigh / 100)} bpm`;
+              else fthrText = `FTHR ${Math.ceil(fthr * fthrLow / 100)}–${Math.floor(fthr * fthrHigh / 100)} bpm`;
+              }
+            }
+
+            const badge = document.createElement("span");
+            badge.className = "training-target";
+            badge.setAttribute("aria-label", `Power and heart-rate target for ${text}`);
+            badge.innerHTML = "";
+            const powerBadge = document.createElement("span");
+            powerBadge.className = "target-power";
+            powerBadge.textContent = `Power · ${powerText}`;
+            const mhrBadge = document.createElement("span");
+            mhrBadge.className = "target-mhr";
+            mhrBadge.textContent = mhrText;
+            const fthrBadge = document.createElement("span");
+            fthrBadge.className = "target-fthr";
+            fthrBadge.textContent = fthrText;
+            badge.append(powerBadge, mhrBadge, fthrBadge);
+            paragraph.append(badge);
+          });
+        }
+
         function updatePowerZones() {
           const ftp = Number.isFinite(zoneFtpInput.valueAsNumber)
             ? zoneFtpInput.valueAsNumber
@@ -1440,6 +1598,7 @@
             }
             rows.append(tr);
           }
+          appendWorkoutTargets();
         }
         updatePowerZones();
 
