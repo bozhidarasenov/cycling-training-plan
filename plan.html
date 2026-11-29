@@ -533,6 +533,12 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 8px;
+      }
+      .gym-session .gym-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         gap: 10px;
       }
       .gym-session ul {
@@ -2305,6 +2311,22 @@
             `;
             weekBody.append(session);
           }
+
+          const dayOrder = {
+            Monday: 1,
+            Tuesday: 2,
+            Wednesday: 3,
+            Thursday: 4,
+            Friday: 5,
+            Saturday: 6,
+            Sunday: 7,
+          };
+          const orderedSessions = [...weekBody.querySelectorAll(":scope > .session")].sort((a, b) => {
+            const aDay = a.querySelector(".session-label")?.textContent.trim() || "";
+            const bDay = b.querySelector(".session-label")?.textContent.trim() || "";
+            return (dayOrder[aDay] || 99) - (dayOrder[bDay] || 99);
+          });
+          weekBody.append(...orderedSessions);
         }
 
         function initializeWeekCarousel() {
