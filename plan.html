@@ -495,6 +495,57 @@
       .training-target .target-fthr {
         background: #ff6b58;
       }
+      .bike-prescription {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 9px;
+      }
+      .bike-prescription div {
+        border: 2px solid #111;
+        background: #fff;
+        padding: 7px;
+        box-shadow: 2px 2px 0 #111;
+      }
+      .bike-prescription strong,
+      .bike-prescription span {
+        display: block;
+      }
+      .bike-prescription strong {
+        margin-bottom: 3px;
+        font-family: ui-monospace, monospace;
+        font-size: .65rem;
+        text-transform: uppercase;
+      }
+      .bike-prescription span {
+        color: #35424a;
+        font-size: .72rem;
+        line-height: 1.35;
+      }
+      .gym-session {
+        grid-column: 1 / -1;
+        border: 3px solid #111 !important;
+        background: #55d6be;
+        box-shadow: 4px 4px 0 #111;
+        padding: 10px 12px !important;
+      }
+      .gym-session .gym-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .gym-session ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 14px;
+        margin: 8px 0 0;
+        padding-left: 18px;
+      }
+      .gym-session li {
+        font-size: .75rem;
+        line-height: 1.35;
+      }
       .week-foot { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding: 9px 15px; color: var(--muted); font-size: .74rem; }
       .week-foot strong { color: var(--navy); }
 
@@ -642,6 +693,8 @@
         .session { grid-template-columns: 56px 1fr; }
         .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .log-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .bike-prescription { grid-template-columns: 1fr; }
+        .gym-session ul { grid-template-columns: 1fr; }
       }
 
       @media print {
@@ -1524,6 +1577,69 @@
             fthrBadge.textContent = fthrText;
             badge.append(powerBadge, mhrBadge, fthrBadge);
             paragraph.append(badge);
+
+            paragraph.querySelector(".bike-prescription")?.remove();
+            const prescription = document.createElement("div");
+            prescription.className = "bike-prescription";
+
+            const createPrescriptionPart = (title, detail) => {
+              const part = document.createElement("div");
+              const heading = document.createElement("strong");
+              heading.textContent = title;
+              const copy = document.createElement("span");
+              copy.textContent = detail;
+              part.append(heading, copy);
+              return part;
+            };
+
+            let warmUp = "10 min easy spinning";
+            let mainSet = "Main set not specified";
+            let coolDown = "10 min easy spinning";
+
+            const intervalMatch = text.match(/(\d+)\s*×\s*(\d+)\s*min/i);
+            if (/VO₂|VO2/i.test(text) && intervalMatch) {
+              const reps = intervalMatch[1];
+              const minutes = intervalMatch[2];
+              warmUp = "15 min easy, with 3 × 1 min gradually harder";
+              mainSet = `${reps} × ${minutes} min @ ${powerText}; 3 min easy after each rep`;
+              coolDown = "10 min easy spinning";
+            } else if (/sweet spot|threshold/i.test(text) && intervalMatch) {
+              const reps = intervalMatch[1];
+              const minutes = intervalMatch[2];
+              warmUp = "15 min easy, including 2 × 1 min build efforts";
+              const restMatch = text.match(/(\d+)\s*min\s*easy\s*between/i);
+              const restMinutes = restMatch ? restMatch[1] : "3";
+              mainSet = `${reps} × ${minutes} min @ ${powerText}; ${restMinutes} min easy between reps`;
+              coolDown = "10 min easy spinning";
+            } else if (/benchmark/i.test(text)) {
+              warmUp = "10 min easy spinning";
+              mainSet = `40 min steady @ ${powerText}, matching MHR/FTHR target`;
+              coolDown = "10 min easy spinning";
+            } else if (/Z2|endurance/i.test(text)) {
+              let totalMinutes = 120;
+              const colonMatch = text.match(/(\d+):(\d+)/);
+              if (colonMatch) totalMinutes = Number(colonMatch[1]) * 60 + Number(colonMatch[2]);
+              else {
+                const hourMatch = text.match(/(\d+(?:\.\d+)?)\s*h/i);
+                if (hourMatch) totalMinutes = Math.round(Number(hourMatch[1]) * 60);
+              }
+              warmUp = "10 min easy spinning";
+              mainSet = `${Math.max(20, totalMinutes - 20)} min steady Z2 @ ${powerText}`;
+              coolDown = "10 min easy spinning";
+            } else if (/Z1|recovery|easy/i.test(text)) {
+              const durationMatch = text.match(/(\d+)\s*min/i);
+              const totalMinutes = durationMatch ? Number(durationMatch[1]) : 40;
+              warmUp = "5 min easy spinning";
+              mainSet = `${Math.max(5, totalMinutes - 10)} min easy @ ${powerText}`;
+              coolDown = "5 min easy spinning";
+            }
+
+            prescription.append(
+              createPrescriptionPart("Warm-up", warmUp),
+              createPrescriptionPart("Main set", mainSet),
+              createPrescriptionPart("Cool-down", coolDown),
+            );
+            paragraph.append(prescription);
           });
         }
 
@@ -2142,10 +2258,67 @@
           return day >= 0 && day < 126 ? String(Math.floor(day / 7) + 1) : "";
         }
 
+        function appendGymSessions(card, weekNumber) {
+          card.querySelectorAll(".gym-session").forEach(session => session.remove());
+          const weekBody = card.querySelector(".week-body");
+          if (!weekBody) return;
+
+          const deloadWeeks = new Set([4, 8, 12, 16, 18]);
+          const deload = deloadWeeks.has(weekNumber);
+
+          const sessions = [
+            {
+              day: "Tuesday",
+              title: "Lower gym",
+              timing: deload ? "Deload · 1–2 sets" : "Morning · 2–3 sets",
+              exercises: deload
+                ? ["Squat 1–2×6–10 · light", "RDL 1–2×8–10 · light", "Leg curl 1–2×10–12", "Calf raise 1–2×10–15", "Cable crunch 1–2×"]
+                : ["Squat 2×6–10", "RDL 2×8–10", "Leg curl 2×10–12", "Calf raise 2×10–15", "Cable crunch 2×"],
+            },
+            {
+              day: "Wednesday",
+              title: "Upper A",
+              timing: deload ? "Deload · 1–2 sets" : "Morning · 2–3 sets",
+              exercises: deload
+                ? ["Incline DB press 1–2×6–10", "Chest-supported row 1–2×8–12", "Pulldown 1–2×8–12", "Lateral raise 1–2×12–20", "Biceps curl 1×", "Pushdown 1×"]
+                : ["Incline DB press 2×6–10", "Chest-supported row 2×8–12", "Machine press 1–2×10–12", "Pulldown 2×8–12", "Lateral raise 1–2×12–20", "Curl / pushdown 1–2×"],
+            },
+            {
+              day: "Friday",
+              title: "Upper B",
+              timing: deload ? "Deload · 1–2 sets" : "Morning · 2–3 sets",
+              exercises: deload
+                ? ["DB overhead press 1–2×6–10", "Neutral pulldown 1–2×6–10", "Cable row 1–2×10–12", "Lateral raise 1×12–20", "Hammer curl 1×", "Overhead triceps 1×"]
+                : ["DB overhead press 2×6–10", "Neutral pulldown / pull-up 2×6–10", "Cable row 2×10–12", "Lateral raise 1–2×12–20", "Hammer curl 1–2×", "Overhead triceps 1–2×"],
+            },
+          ];
+
+          for (const gym of sessions) {
+            const session = document.createElement("div");
+            session.className = "session gym-session";
+            session.innerHTML = `
+              <span class="session-label">${gym.day}</span>
+              <div>
+                <div class="gym-title"><strong>${gym.title}</strong><small>${gym.timing}</small></div>
+                <ul>${gym.exercises.map(exercise => `<li>${exercise}</li>`).join("")}</ul>
+              </div>
+            `;
+            weekBody.append(session);
+          }
+        }
+
         function initializeWeekCarousel() {
-          if (document.body.classList.contains("full-page")) return;
           const cards = [...document.querySelectorAll(".week")];
           const strip = document.getElementById("plan-weeks");
+          if (document.body.classList.contains("full-page")) {
+            cards.forEach((card) => {
+              const heading = card.querySelector(".week-id")?.textContent || "";
+              const weekNumber = Number(heading.match(/Week\s+(\d+)/i)?.[1] || 0);
+              appendGymSessions(card, weekNumber);
+            });
+            appendWorkoutTargets();
+            return;
+          }
           if (!cards.length || !strip) return;
 
           for (const block of document.querySelectorAll(".block")) {
@@ -2155,6 +2328,7 @@
             strip.append(card);
             const heading = card.querySelector(".week-id")?.textContent || "";
             card.dataset.planWeek = heading.match(/Week\s+(\d+)/i)?.[1] || "";
+            appendGymSessions(card, Number(card.dataset.planWeek));
             card.setAttribute("tabindex", "-1");
             for (const detail of card.querySelectorAll(".session small")) {
               const wrapper = document.createElement("details");
@@ -2357,6 +2531,7 @@
           recoveryEntries.push(entry);
           if (saveRecovery()) {
             if (entry.hrvType) trendHrvType.value = entry.hrvType;
+            initializeWeekCarousel();
             renderRecovery();
           } else {
             recoveryEntries = previousEntries;
@@ -2848,6 +3023,7 @@
           }
         });
 
+        initializeWeekCarousel();
         renderRecovery();
       })();
     </script>
