@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#111111">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <title>18-Week Cycling Plan | Winter 2026–27</title>
+    <script src="./cycling-workout-rules.js"></script>
     <script>
       if (!new URLSearchParams(location.search).has("neo")) {
         location.replace(location.pathname + "?neo=v2" + location.hash);
@@ -313,7 +314,7 @@
 
       .zone-input-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 12px;
         margin: 12px 0;
       }
@@ -494,6 +495,22 @@
       }
       .training-target .target-fthr {
         background: #ff6b58;
+      }
+      .week-generation-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0 2px;
+      }
+      .week-generation-metrics span {
+        border: 2px solid #111;
+        background: #fff;
+        padding: 4px 6px;
+        box-shadow: 2px 2px 0 #111;
+        font-family: ui-monospace, monospace;
+        font-size: .66rem;
+        font-weight: 900;
+        text-transform: uppercase;
       }
       .bike-prescription {
         display: grid;
@@ -832,6 +849,26 @@
           <div class="field">
             <label for="zone-ftp">Functional threshold power · FTP W</label>
             <input id="zone-ftp" type="number" min="50" max="600" step="1" inputmode="numeric" value="205">
+          </div>
+          <div class="field">
+            <label for="zone-limiter">Primary limiter</label>
+            <select id="zone-limiter">
+              <option value="">None / general fitness</option>
+              <option>Climbing</option>
+              <option>Repeated surges</option>
+              <option>Aerobic durability</option>
+              <option>General fitness</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="zone-discipline">Primary discipline</label>
+            <select id="zone-discipline">
+              <option>Road / general</option>
+              <option>Climbing</option>
+              <option>Criterium</option>
+              <option>Time trial</option>
+              <option>Gran fondo / endurance</option>
+            </select>
           </div>
         </div>
         <div class="training-zones" role="region" aria-label="Dynamic Joe Friel training intensity table" tabindex="0">
@@ -1361,12 +1398,15 @@
     <script>
       (() => {
         "use strict";
+        const WorkoutRules = globalThis.CyclingWorkoutRules;
 
         const storageKey = "cyclingPlan.workouts.v1";
         const recoveryStorageKey = "cyclingPlan.recovery.v1";
         const ftpStorageKey = "cyclingPlan.ftp.v1";
         const mhrStorageKey = "cyclingPlan.mhr.v1";
         const fthrStorageKey = "cyclingPlan.fthr.v1";
+        const limiterStorageKey = "cyclingPlan.limiter.v1";
+        const disciplineStorageKey = "cyclingPlan.discipline.v1";
         const form = document.getElementById("workout-form");
         const recoveryForm = document.getElementById("recovery-form");
         const fileInput = document.getElementById("workout-file");
@@ -1381,6 +1421,8 @@
         const zoneMhrInput = document.getElementById("zone-mhr");
         const zoneFthrInput = document.getElementById("zone-fthr");
         const zoneFtpInput = document.getElementById("zone-ftp");
+        const zoneLimiterInput = document.getElementById("zone-limiter");
+        const zoneDisciplineInput = document.getElementById("zone-discipline");
         const chartContainer = document.getElementById("recovery-charts");
         const powerHrChart = document.getElementById("power-hr-chart");
         const trendHrvType = document.getElementById("trend-hrv-type");
@@ -1443,6 +1485,8 @@
           zoneFtpInput.value = localStorage.getItem(ftpStorageKey) || "205";
           zoneMhrInput.value = localStorage.getItem(mhrStorageKey) || "";
           zoneFthrInput.value = localStorage.getItem(fthrStorageKey) || "";
+          zoneLimiterInput.value = localStorage.getItem(limiterStorageKey) || "";
+          zoneDisciplineInput.value = localStorage.getItem(disciplineStorageKey) || "Road / general";
         } catch (error) {
           setStatus(coachStatus, `Could not read the saved FTP reference: ${error.message}`, "error");
         }
@@ -1625,9 +1669,9 @@
               return part;
             };
 
-            let warmUp = "10 min easy spinning";
+            let warmUp = WorkoutRules ? WorkoutRules.getWarmUp(text) : "10 min easy spinning";
             let mainSet = "Main set not specified";
-            let coolDown = "10 min easy spinning";
+            let coolDown = WorkoutRules ? WorkoutRules.getCoolDown(text) : "10 min easy spinning";
 
             const intervalMatch = text.match(/(\d+)\s*×\s*(\d+)\s*min/i);
             if (/VO₂|VO2/i.test(text) && intervalMatch) {
@@ -1748,9 +1792,8 @@
             rows.append(tr);
           }
           appendWorkoutTargets();
+          refreshPeriodizationMetrics();
         }
-        updatePowerZones();
-
         function readWorkouts() {
           try {
             const value = localStorage.getItem(storageKey);
@@ -1783,6 +1826,7 @@
           .filter(entry => Number.isFinite(entry.hrvValue) && entry.hrvType)
           .sort((a, b) => b.date.localeCompare(a.date))[0];
         if (latestHrv) trendHrvType.value = latestHrv.hrvType;
+        updatePowerZones();
 
         function saveWorkouts() {
           try {
@@ -2298,12 +2342,15 @@
 
           const deloadWeeks = new Set([4, 8, 12, 16, 18]);
           const deload = deloadWeeks.has(weekNumber);
+          const strengthPhase = WorkoutRules
+            ? WorkoutRules.getStrengthPhase(weekNumber)
+            : "Strength phase";
 
           const sessions = [
             {
               day: "Tuesday",
               title: "Lower gym",
-              timing: deload ? "Deload · 1–2 sets" : "Morning · 2–3 sets",
+              timing: deload ? `${strengthPhase} · Deload · 1–2 sets` : `${strengthPhase} · Morning · 2–3 sets`,
               exercises: deload
                 ? ["Squat 1–2×6–10 · light", "RDL 1–2×8–10 · light", "Leg curl 1–2×10–12", "Calf raise 1–2×10–15", "Cable crunch 1–2×"]
                 : ["Squat 2×6–10", "RDL 2×8–10", "Leg curl 2×10–12", "Calf raise 2×10–15", "Cable crunch 2×"],
@@ -2311,7 +2358,7 @@
             {
               day: "Wednesday",
               title: "Upper A",
-              timing: deload ? "Deload · 1–2 sets" : "Morning · 2–3 sets",
+              timing: deload ? `${strengthPhase} · Deload · 1–2 sets` : `${strengthPhase} · Morning · 2–3 sets`,
               exercises: deload
                 ? ["Incline DB press 1–2×6–10", "Chest-supported row 1–2×8–12", "Pulldown 1–2×8–12", "Lateral raise 1–2×12–20", "Biceps curl 1×", "Pushdown 1×"]
                 : ["Incline DB press 2×6–10", "Chest-supported row 2×8–12", "Machine press 1–2×10–12", "Pulldown 2×8–12", "Lateral raise 1–2×12–20", "Curl / pushdown 1–2×"],
@@ -2319,7 +2366,7 @@
             {
               day: "Friday",
               title: "Upper B",
-              timing: deload ? "Deload · 1–2 sets" : "Morning · 2–3 sets",
+              timing: deload ? `${strengthPhase} · Deload · 1–2 sets` : `${strengthPhase} · Morning · 2–3 sets`,
               exercises: deload
                 ? ["DB overhead press 1–2×6–10", "Neutral pulldown 1–2×6–10", "Cable row 1–2×10–12", "Lateral raise 1×12–20", "Hammer curl 1×", "Overhead triceps 1×"]
                 : ["DB overhead press 2×6–10", "Neutral pulldown / pull-up 2×6–10", "Cable row 2×10–12", "Lateral raise 1–2×12–20", "Hammer curl 1–2×", "Overhead triceps 1–2×"],
@@ -2360,6 +2407,43 @@
           }
         }
 
+        function appendPeriodizationMetrics(card, weekNumber) {
+          if (!WorkoutRules) return;
+          card.querySelector(".week-generation-metrics")?.remove();
+          const weekBody = card.querySelector(".week-body");
+          if (!weekBody) return;
+
+          const sessionTexts = [...weekBody.querySelectorAll(":scope > .session p")]
+            .map(paragraph => paragraph.textContent || "");
+          const distribution = WorkoutRules.getIntensityDistribution(sessionTexts);
+          const referenceDate = localDateText(today);
+          const risk = WorkoutRules.assessRecoveryRisk(
+            typeof recoveryEntries !== "undefined" ? recoveryEntries : [],
+            referenceDate,
+          );
+          const volumeMultiplier = WorkoutRules.getVolumeMultiplier(weekNumber, risk);
+          const phase = WorkoutRules.getPhase(weekNumber);
+          const limiter = zoneLimiterInput?.value || "";
+          const limiterText = WorkoutRules.getLimiterEmphasis(limiter);
+
+          const metrics = document.createElement("div");
+          metrics.className = "week-generation-metrics";
+          const items = [
+            phase,
+            `${distribution.easyPercent}% easy · ${distribution.hardPercent}% hard`,
+            `${distribution.method} distribution`,
+            `Load ×${volumeMultiplier}`,
+            risk.risk === "low" ? "Recovery: ready" : `Recovery: ${risk.risk}`,
+            limiterText,
+          ];
+          for (const item of items) {
+            const badge = document.createElement("span");
+            badge.textContent = item;
+            metrics.append(badge);
+          }
+          weekBody.prepend(metrics);
+        }
+
         function initializeWeekCarousel() {
           const cards = [...document.querySelectorAll(".week")];
           const strip = document.getElementById("plan-weeks");
@@ -2368,6 +2452,7 @@
               const heading = card.querySelector(".week-id")?.textContent || "";
               const weekNumber = Number(heading.match(/Week\s+(\d+)/i)?.[1] || 0);
               appendGymSessions(card, weekNumber);
+              appendPeriodizationMetrics(card, weekNumber);
             });
             appendWorkoutTargets();
             return;
@@ -2382,6 +2467,7 @@
             const heading = card.querySelector(".week-id")?.textContent || "";
             card.dataset.planWeek = heading.match(/Week\s+(\d+)/i)?.[1] || "";
             appendGymSessions(card, Number(card.dataset.planWeek));
+            appendPeriodizationMetrics(card, Number(card.dataset.planWeek));
             card.setAttribute("tabindex", "-1");
             for (const detail of card.querySelectorAll(".session small")) {
               const wrapper = document.createElement("details");
@@ -2616,10 +2702,14 @@
             localStorage.removeItem(ftpStorageKey);
             localStorage.removeItem(mhrStorageKey);
             localStorage.removeItem(fthrStorageKey);
+            localStorage.removeItem(limiterStorageKey);
+            localStorage.removeItem(disciplineStorageKey);
             ftpInput.value = "205";
             zoneFtpInput.value = "205";
             zoneMhrInput.value = "";
             zoneFthrInput.value = "";
+            zoneLimiterInput.value = "";
+            zoneDisciplineInput.value = "Road / general";
             updatePowerZones();
             setStatus(saveStatus, "All saved training data cleared.", "success");
             setStatus(recoveryStatus, "");
@@ -2676,6 +2766,32 @@
           }
         });
 
+        function refreshPeriodizationMetrics() {
+          document.querySelectorAll(".week").forEach(card => {
+            const heading = card.querySelector(".week-id")?.textContent || "";
+            const weekNumber = Number(heading.match(/Week\s+(\d+)/i)?.[1] || 0);
+            appendPeriodizationMetrics(card, weekNumber);
+          });
+        }
+
+        zoneLimiterInput.addEventListener("change", () => {
+          try {
+            localStorage.setItem(limiterStorageKey, zoneLimiterInput.value);
+          } catch (error) {
+            setStatus(coachStatus, `Could not save limiter locally: ${error.message}`, "error");
+          }
+          refreshPeriodizationMetrics();
+        });
+
+        zoneDisciplineInput.addEventListener("change", () => {
+          try {
+            localStorage.setItem(disciplineStorageKey, zoneDisciplineInput.value);
+          } catch (error) {
+            setStatus(coachStatus, `Could not save discipline locally: ${error.message}`, "error");
+          }
+          refreshPeriodizationMetrics();
+        });
+
         function downloadFile(name, content, mimeType) {
           const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
           const link = document.createElement("a");
@@ -2691,6 +2807,8 @@
             ftp: Number(ftpInput.value),
             mhr: zoneMhrInput.value ? Number(zoneMhrInput.value) : null,
             fthr: zoneFthrInput.value ? Number(zoneFthrInput.value) : null,
+            limiter: zoneLimiterInput.value || null,
+            discipline: zoneDisciplineInput.value || null,
             workouts,
             recovery: recoveryEntries,
           };
