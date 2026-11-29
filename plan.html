@@ -1386,6 +1386,12 @@
             if (lowerPercent === null) return `≤${Math.floor(mhr * upperPercent / 100)} bpm`;
             return `${Math.ceil(mhr * lowerPercent / 100)}–${Math.floor(mhr * upperPercent / 100)} bpm`;
           };
+          const mhrAboveThreshold = () => {
+            if (!Number.isFinite(mhr) || mhr < 120 || mhr > 230) return "Enter MHR";
+            const zone8Lower = Math.ceil(mhr * 92 / 100);
+            const zone8Upper = mhr;
+            return `${zone8Lower + 1}–${zone8Upper} bpm`;
+          };
           const fthrRange = (lowerPercent, upperPercent) => {
             if (!Number.isFinite(fthr) || fthr < 80 || fthr > 210) return "Enter FTHR";
             if (upperPercent === null) return `>${Math.floor(fthr * 102 / 100)} bpm`;
@@ -1402,8 +1408,8 @@
             ["6", "Stamina II", "Hard", "88–92%", "94–99%", "91–105%", powerRange(91, 105), mhrRange(88, 92), fthrRange(94, 99)],
             ["7", "Stamina II", "Hard", "88–92%", "94–99%", "91–105%", powerRange(91, 105), mhrRange(88, 92), fthrRange(94, 99)],
             ["8", "Lactate threshold", "Really hard", "92–100%", "100–102%", "106–120%", powerRange(106, 120), mhrRange(92, 100), fthrRange(100, 102)],
-            ["9", "Aerobic capacity", "Really, really hard", ">100%", ">102%", ">120%", powerRange(106, 120), mhrRange(101, 120), fthrRange(null, null)],
-            ["10", "Sprint power", "Max effort", "Max MHR", "Not applicable", "Max power", "Max power", "Max MHR", "Not applicable"],
+            ["9", "Aerobic capacity", "Really, really hard", ">100%", ">102%", ">120%", powerRange(106, 120), mhrAboveThreshold(), fthrRange(null, null)],
+            ["10", "Sprint power", "Max effort", "Max MHR", "Not applicable", "Max power", "Max power", `${mhr || "Enter MHR"}${Number.isFinite(mhr) ? " bpm" : ""}`, "Not applicable"],
           ];
 
           rows.replaceChildren();
